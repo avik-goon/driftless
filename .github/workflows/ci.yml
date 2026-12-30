@@ -11,6 +11,16 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  native-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test protocol and playback policies
+        run: |
+          cmake -S tests -B build/tests -DCMAKE_BUILD_TYPE=Release
+          cmake --build build/tests
+          ctest --test-dir build/tests --output-on-failure
+
   pc-build:
     name: Linux PC (C++20 + .deb)
     runs-on: ubuntu-latest

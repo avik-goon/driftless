@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.20)
+project(driftless_tests LANGUAGES CXX)
+
+enable_testing()
+foreach(test IN ITEMS protocol playback)
+    add_executable(${test} ${test}.cpp)
+    target_compile_features(${test} PRIVATE cxx_std_20)
+    target_include_directories(${test} PRIVATE ../common ../android/app/src/main/cpp)
+    add_test(NAME ${test} COMMAND ${test})
+endforeach()

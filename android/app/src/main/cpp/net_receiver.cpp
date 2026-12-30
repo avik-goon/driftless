@@ -1,4 +1,5 @@
 #include "net_receiver.hpp"
+#include "packet_gap.hpp"
 
 #include <algorithm>
 #include <android/log.h>
@@ -290,7 +291,8 @@ void NetReceiver::rx_loop() {
                     expected_seq = hdr.seq_num;
                 }
 
-                if (hdr.seq_num < expected_seq) {
+                const auto gap = classify_gap(expected_seq, hdr.seq_num);
+                if (gap.late) {
                     // Too late — Drop-Over-Delay policy refuses to queue old audio
                     late_drops_window++;
                     late_drops_total_.fetch_add(1, std::memory_order_relaxed);
@@ -298,13 +300,12 @@ void NetReceiver::rx_loop() {
                 }
 
                 uint32_t hard_cap = audio_engine_.effective_hard_cap_frames();
-                if (hdr.seq_num > expected_seq) {
-                    uint32_t gap = hdr.seq_num - expected_seq;
-                    win_lost += gap;
-                    if (gap <= 2) {
+                if (gap.missing) {
+                    win_lost += gap.missing;
+                    if (!gap.reset_decoder()) {
                         // Recover 1-2 missing 10ms frames cleanly via Opus FEC / PLC
-                        for (uint32_t g = 0; g < gap; ++g) {
-                            int decoded = (g == gap - 1 && (hdr.version_flags & kFlagFec))
+                        for (uint32_t g = 0; g < gap.missing; ++g) {
+                            int decoded = gap.use_fec(g, hdr.version_flags & kFlagFec)
                                               ? opus_decode(decoder_, payload, hdr.payload_len,
                                                             pcm_out, kFrameSamples, 1)
                                               : opus_decode(decoder_, nullptr, 0, pcm_out,
@@ -318,8 +319,8 @@ void NetReceiver::rx_loop() {
                         // Large stall: reset decoder state and jump straight to live edge (zero lag!)
                         opus_decoder_ctl(decoder_, OPUS_RESET_STATE);
                         audio_engine_.ring_buffer().reset();
-                        late_drops_window += gap;
-                        late_drops_total_.fetch_add(gap, std::memory_order_relaxed);
+                        late_drops_window += gap.missing;
+                        late_drops_total_.fetch_add(gap.missing, std::memory_order_relaxed);
                     }
                 }
 
