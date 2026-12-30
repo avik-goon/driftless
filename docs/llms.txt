@@ -1,0 +1,43 @@
+# Driftless
+
+> Open-source, zero-telemetry PC-to-Android audio bridge for Ubuntu and Debian (PipeWire / PulseAudio) over Wi-Fi LAN or Tailscale with sub-25 ms Drop-Over-Delay latency and bidirectional phone microphone support.
+
+- Website: https://avik-goon.github.io/driftless/
+- Repository: https://github.com/avik-goon/driftless
+- Latest Release: https://github.com/avik-goon/driftless/releases/latest
+- License: MIT (Copyright 2026 Avik Goon)
+
+## Key Capabilities
+
+- **AudioRelay Alternative for Linux:** Streams desktop audio from Ubuntu/Debian (`pipewire-pulse` or `pulseaudio`) to Android 8.0+ (`API 26-35`) using C++20, Opus 48 kHz (10 ms frames, adaptive 192 -> 128 -> 96 -> 64 kbps + In-Band FEC), and Google Oboe (`AAudio`).
+- **Fixes Linux Bluetooth Mono HFP:** Keeps Bluetooth headphones in A2DP stereo on Android while routing the phone's built-in mic back to Linux as `Driftless_Phone_Mic` with a 5-stage Vocal Boost DSP (`Natural`, `Clear`, `Far-Field`).
+- **Drop-Over-Delay Latency Policy:** Hard jitter-buffer ceiling (`target_buffer_ms + 10 ms`); late frames are discarded immediately and smoothed with Opus PLC instead of accumulating lag.
+- **Tailscale & WireGuard MTU-Safe:** UDP datagrams stay `<= 1,230` bytes to fit cleanly inside a `1,280`-byte Tailscale / IPv6 MTU without fragmentation.
+- **Zero Cloud & Offline Pairing:** Auto-discovers on LAN via UDP port `48501`, streams audio and telemetry on UDP port `48500`, and supports offline `driftless://` QR pairing from the GTK3 tray (`driftless-tray`). No Google Play Services required.
+
+## Downloads (v1.3.0)
+
+- Linux `.deb` (`amd64`): https://github.com/avik-goon/driftless/releases/download/v1.3.0/driftless-pc_1.3.0_amd64.deb
+- Android `.apk` (`8.0+`): https://github.com/avik-goon/driftless/releases/download/v1.3.0/driftless-android-1.3.0.apk
+
+## `driftless-pc` CLI Flags
+
+- `--port <port>`: UDP port to listen/stream (default: `48500`)
+- `--target <ip>`: Optional direct phone IP (LAN or Tailscale `100.x.y.z`)
+- `--token <hex>`: Explicit non-zero 64-bit hex session token
+- `--rotate-token`: Generate and persist a new pairing token
+- `--private`: Omit pairing token from LAN discovery beacons
+- `--bitrate <bps>`: Initial Opus bitrate `48000..320000` (default: `192000`)
+- `--no-virtual-sink`: Tap current speaker monitor instead of muting PC speakers
+- `--no-mic`: Disable virtual PC microphone (`Driftless_Phone_Mic`)
+- `--mic-default`: Set `Driftless_Phone_Mic` as system default input source
+- `--mic-gain <pct>`: Virtual mic source volume `50..250%` (default: `100`)
+- `--no-fec`: Disable Opus In-Band FEC on poor connections
+- `--json-status`: Emit machine-readable JSON telemetry every 500 ms
+
+## Documentation
+
+- [README](https://github.com/avik-goon/driftless/blob/main/README.md)
+- [Wire Protocol Specification](https://github.com/avik-goon/driftless/blob/main/PROTOCOL.md)
+- [Security Model](https://github.com/avik-goon/driftless/blob/main/SECURITY.md)
+- [Contributing Guide](https://github.com/avik-goon/driftless/blob/main/CONTRIBUTING.md)

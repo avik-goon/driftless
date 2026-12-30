@@ -1,6 +1,7 @@
 # Driftless — Zero-Lag Wi-Fi & Tailscale PC-to-Android Audio Bridge
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Website](https://img.shields.io/badge/Website-Live-BEB5FF)](https://avik-goon.github.io/driftless/)
 [![CI](https://github.com/avik-goon/driftless/actions/workflows/ci.yml/badge.svg)](https://github.com/avik-goon/driftless/actions/workflows/ci.yml)
 [![Release: v1.3.0](https://img.shields.io/badge/Release-v1.3.0-0EA5E9)](https://github.com/avik-goon/driftless/releases)
 [![Platform: Ubuntu & Debian](https://img.shields.io/badge/Linux-Ubuntu%20%7C%20Debian-E95420?logo=ubuntu&logoColor=white)](pc/)
