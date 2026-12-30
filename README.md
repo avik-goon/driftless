@@ -13,6 +13,8 @@
 
 Driftless replaces flaky Linux Bluetooth stacks, broken audio jacks, and range limits with a custom **C++20 + Opus + Oboe/AAudio** binary UDP bridge built around a strict **Drop-Over-Delay** policy: stale packets are dropped immediately instead of building up audio lag.
 
+> **Website:** Visit [**avik-goon.github.io/driftless**](https://avik-goon.github.io/driftless/) for the visual overview, quick-start installer commands, and comparison guide.
+
 ---
 
 ## Download Latest Release (`v1.3.0`)

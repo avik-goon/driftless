@@ -41,3 +41,18 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Notify IndexNow (Bing / ChatGPT Search / Yandex)
+        continue-on-error: true
+        run: |
+          curl -sS -w "\nHTTP %{http_code}\n" -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d '{
+              "host": "avik-goon.github.io",
+              "key": "bbf27c0eb14a4d0a804ff68eb5160d77",
+              "keyLocation": "https://avik-goon.github.io/driftless/bbf27c0eb14a4d0a804ff68eb5160d77.txt",
+              "urlList": [
+                "https://avik-goon.github.io/driftless/",
+                "https://avik-goon.github.io/driftless/llms.txt"
+              ]
+            }'

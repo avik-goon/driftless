@@ -9,7 +9,7 @@ Release versioning rules for contributors and AI agents are defined in [`AGENTS.
 ## [Unreleased]
 
 ### Added
-- **Project Website & GitHub Pages Deployment (`docs/`, `.github/workflows/pages.yml`):** Added a zero-dependency landing page (`docs/index.html`) matching Driftless's obsidian-periwinkle theme and app icon, with SEO/GEO structured data (`SoftwareApplication` + `FAQPage` JSON-LD, `docs/llms.txt`, `docs/robots.txt`, `docs/sitemap.xml`), `favicon.svg`, `og-card.png`, and automated GitHub Pages deployment.
+- **Project Website & GitHub Pages Deployment (`docs/`, `.github/workflows/pages.yml`):** Added a zero-dependency landing page (`docs/index.html`) matching Driftless's obsidian-periwinkle theme and app icon, with SEO/GEO structured data (`SoftwareApplication` + `FAQPage` JSON-LD, `docs/llms.txt`, `docs/robots.txt`, `docs/sitemap.xml`, IndexNow key + deploy ping), `favicon.svg`, `og-card.png`, and automated GitHub Pages deployment.
 - **Animated Use-Case Diagrams & SEO Refinements (`docs/assets/`, `README.md`):** Added three pure SMIL animated SVGs (`usecase-a2dp-mic.svg`, `usecase-drop-over-delay.svg`, `usecase-rescue-dac.svg`) and expanded `README.md` around real-world use cases (A2DP stereo + Phone Mic, Drop-Over-Delay over Tailscale, ASHA/LE Audio hearing-aid relay, and hardware rescue).
 
 ## [1.3.0] - 2026-12-30
