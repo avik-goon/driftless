@@ -9,6 +9,7 @@ Release versioning rules for contributors and AI agents are defined in [`AGENTS.
 ## [Unreleased]
 
 ### Added
+- Android now charts the latest 60 RTT and jitter readings together in the live connection panel.
 - **Animated Use-Case Diagrams & SEO Refinements (`docs/assets/`, `README.md`):** Added three pure SMIL animated SVGs (`usecase-a2dp-mic.svg`, `usecase-drop-over-delay.svg`, `usecase-rescue-dac.svg`) and expanded `README.md` around real-world use cases (A2DP stereo + Phone Mic, Drop-Over-Delay over Tailscale, ASHA/LE Audio hearing-aid relay, and hardware rescue).
 
 ## [1.3.0] - 2026-12-30

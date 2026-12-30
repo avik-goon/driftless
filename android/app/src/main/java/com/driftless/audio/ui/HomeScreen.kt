@@ -846,6 +846,10 @@ private fun LinkHealthCard(
                 )
             }
 
+            if (uiState.running && uiState.telemetry.connected) {
+                LinkHistory(uiState.telemetry)
+            }
+
             AnimatedVisibility(
                 visible = uiState.running,
                 enter = fadeIn(tween(200)) + expandVertically(),
