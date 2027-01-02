@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Driftless — Floating Studio Dashboard Prototype</title>
+  <style>
+    :root {
+      --bg: #08070F;
+      --glass: rgba(255, 255, 255, 0.045);
+      --glass-strong: rgba(24, 21, 39, 0.56);
+      --glass-hi: rgba(255, 255, 255, 0.085);
+      --rim: rgba(255, 255, 255, 0.10);
+      --rim-soft: rgba(255, 255, 255, 0.055);
+      --periwinkle: #C4BCFF;
+      --violet: #8B7BFF;
+      --emerald: #34D399;
+      --cyan: #38BDF8;
+      --amber: #FBBF24;
+      --rose: #FB7185;
+      --text: #F6F4FF;
+      --text-2: rgba(226, 221, 250, 0.78);
+      --text-muted: rgba(169, 161, 204, 0.62);
+      --mood-accent: #34D399;
+      --mood-glow: rgba(52, 211, 153, 0.34);
+      --mood-glow-2: rgba(196, 188, 255, 0.28);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      background: #07060D;
+      color: var(--text);
+      font-family: "Segoe UI Variable Display", "Segoe UI", -apple-system, BlinkMacSystemFont, Inter, sans-serif;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      padding: 18px 18px 54px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient Blended Atmospheric Background */
+    .cosmos {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 80% 55% at 50% 42%, #18142B 0%, #0B0914 58%, #06050A 100%);
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+      opacity: 0.68;
+      transition: background 0.8s ease, transform 1.2s ease;
+      pointer-events: none;
+    }
+    .orb-1 {
+      width: 580px; height: 580px;
+      top: -140px; left: 16%;
+      background: radial-gradient(circle, var(--mood-glow-2), transparent 68%);
+      animation: drift1 18s ease-in-out infinite alternate;
+    }
+    .orb-2 {
+      width: 520px; height: 520px;
+      bottom: -120px; right: 12%;
+      background: radial-gradient(circle, var(--mood-glow), transparent 68%);
+      animation: drift2 22s ease-in-out infinite alternate;
+    }
+    .orb-3 {
+      width: 360px; height: 360px;
+      top: 36%; left: -80px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22), transparent 70%);
+    }
+    /* Soft film grain for realistic Dribbble depth */
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      opacity: 0.045;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+    @keyframes drift1 { to { transform: translate(60px, 45px) scale(1.08); } }
+    @keyframes drift2 { to { transform: translate(-50px, -40px) scale(1.12); } }
+
+    button, input, select { font: inherit; color: inherit; }
+    button { background: none; border: 0; cursor: pointer; }
+    .mono { font-family: "Cascadia Code", "Cascadia Mono", ui-monospace, Menlo, Consolas, monospace; }
+    .tnum { font-variant-numeric: tabular-nums; }
+
+    /* Floating Frameless Glass Shell */
+    .shell {
+      position: relative;
+      z-index: 2;
+      width: min(1120px, 100%);
+      height: min(720px, calc(100vh - 76px));
+      border-radius: 34px;
+      background: linear-gradient(155deg, rgba(255,255,255,0.055) 0%, rgba(19,16,32,0.42) 38%, rgba(11,9,20,0.62) 100%);
+      backdrop-filter: blur(36px) saturate(145%);
+      -webkit-backdrop-filter: blur(36px) saturate(145%);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.16),
+        inset 0 -1px 0 rgba(255,255,255,0.03),
+        0 40px 120px rgba(0, 0, 0, 0.72),
+        0 0 80px -20px var(--mood-glow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: box-shadow 0.6s ease, opacity 0.3s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .shell.minimized {
+      opacity: 0;
+      transform: translateY(42px) scale(0.92);
+      pointer-events: none;
+    }
+
+    /* Seamless Floating Header */
+    .topbar {
+      height: 68px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 10;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-gem {
+      width: 36px; height: 36px; border-radius: 12px;
+      background: linear-gradient(145deg, rgba(196,188,255,0.22), rgba(52,211,153,0.10));
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.32), 0 8px 24px rgba(0,0,0,0.35);
+      display: grid; place-items: center;
+    }
+    .brand-name { font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 11px; color: var(--text-muted); margin-top: -1px; }
+
+    /* Floating Glass Pill Nav */
+    .nav-dock {
+      display: flex;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(12, 10, 22, 0.45);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 10px 30px rgba(0,0,0,0.28);
+    }
+    .nav-btn {
+      padding: 7px 17px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color 0.2s, background 0.25s, box-shadow 0.25s;
+    }
+    .nav-btn:hover { color: var(--text); }
+    .nav-btn.active {
+      color: var(--text);
+      background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0.06));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 4px 16px rgba(0,0,0,0.3);
+    }
+
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .ghost-pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.09);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-2);
+      transition: background 0.2s, color 0.2s;
+    }
+    .ghost-pill:hover { background: rgba(255,255,255,0.10); color: var(--text); }
+    .ghost-pill.on { background: rgba(52,211,153,0.18); color: var(--emerald); }
+    .win-round {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.10);
+      display: grid; place-items: center;
+      color: var(--text-2);
+      font-size: 13px;
+      transition: background 0.18s, color 0.18s;
+    }
+    .win-round:hover { background: rgba(255,255,255,0.14); color: #fff; }
+    .win-round.close:hover { background: rgba(251,113,133,0.75); }
+
+    /* Views */
+    .views { flex: 1; min-height: 0; position: relative; overflow-y: auto; padding: 0 26px 18px; }
+    .views::-webkit-scrollbar { width: 6px; }
+    .views::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 99px; }
+    .view { display: none; height: 100%; flex-direction: column; }
+    .view.active { display: flex; }
+
+    /* STAGE: Seamless Centered Floating Composition */
+    .hero-canvas {
+      flex: 1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    /* Volumetric Halo behind Monkey */
+    .halo-core {
+      position: absolute;
+      width: 440px; height: 440px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--mood-glow) 0%, var(--mood-glow-2) 32%, transparent 68%);
+      filter: blur(42px);
+      opacity: 0.72;
+      pointer-events: none;
+      transition: background 0.6s ease, transform 0.6s ease;
+    }
+    .halo-ring {
+      position: absolute;
+      width: 310px; height: 310px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 0 60px var(--mood-glow), inset 0 0 40px rgba(255,255,255,0.03);
+      pointer-events: none;
+      transition: box-shadow 0.5s ease, transform 0.4s ease;
+    }
+    .halo-ring.outer {
+      width: 410px; height: 410px;
+      border: 1px dashed rgba(255,255,255,0.06);
+      animation: slowSpin 42s linear infinite;
+    }
+    @keyframes slowSpin { to { transform: rotate(360deg); } }
+
+    .sonar {
+      position: absolute;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      border: 1.5px solid var(--cyan);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .hero-canvas[data-mood="waiting"] .sonar { animation: sonarPulse 2.8s cubic-bezier(0.2, 0.7, 0.3, 1) infinite; }
+    .hero-canvas[data-mood="waiting"] .sonar.s2 { animation-delay: 0.9s; }
+    .hero-canvas[data-mood="waiting"] .sonar.s3 { animation-delay: 1.8s; }
+    @keyframes sonarPulse {
+      0% { transform: scale(0.85); opacity: 0.58; }
+      100% { transform: scale(2.25); opacity: 0; }
+    }
+
+    /* Floating Parallax Glass Stat Chips Around the Monkey */
+    .float-chip {
+      position: absolute;
+      padding: 11px 16px;
+      border-radius: 20px;
+      background: linear-gradient(155deg, rgba(255,255,255,0.095), rgba(22,19,36,0.46));
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.22),
+        0 20px 50px rgba(0,0,0,0.42);
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      z-index: 6;
+      transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), box-shadow 0.3s;
+    }
+    .float-chip:hover {
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.34), 0 26px 60px rgba(0,0,0,0.52);
+    }
+    .fc-icon {
+      width: 34px; height: 34px; border-radius: 12px;
+      display: grid; place-items: center;
+      font-size: 15px;
+      background: rgba(255,255,255,0.07);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.18);
+    }
+    .fc-k { font-size: 10.5px; color: var(--text-muted); font-weight: 500; letter-spacing: 0.02em; }
+    .fc-v { font-size: 17px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; }
+    .fc-s { font-size: 10px; color: var(--text-2); }
+
+    .fc-tl { top: 24px; left: 26px; animation: floatA 6.2s ease-in-out infinite; }
+    .fc-bl { bottom: 68px; left: 10px; animation: floatB 7.1s ease-in-out infinite; }
+    .fc-tr { top: 32px; right: 20px; animation: floatB 6.6s ease-in-out infinite; }
+    .fc-br { bottom: 72px; right: 16px; animation: floatA 7.4s ease-in-out infinite; }
+    @keyframes floatA { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-9px); } }
+    @keyframes floatB { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(8px); } }
+
+    /* Soft Glass Speech Pill */
+    .whisper-pill {
+      position: relative;
+      z-index: 7;
+      margin-bottom: 2px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.085);
+      backdrop-filter: blur(20px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 10px 30px rgba(0,0,0,0.3);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.28s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .whisper-pill.pop { transform: scale(1.07); }
+    .status-led {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--mood-accent);
+      box-shadow: 0 0 12px var(--mood-accent);
+      transition: background 0.4s, box-shadow 0.4s;
+    }
+
+    /* Realistic Floating 3D Monkey Stage */
+    .monkey-stage {
+      position: relative;
+      width: 380px;
+      height: 315px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      z-index: 5;
+      user-select: none;
+    }
+    .monkey-shadow {
+      position: absolute;
+      bottom: 8px;
+      width: 210px;
+      height: 30px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.18) 52%, transparent 74%);
+      filter: blur(6px);
+      pointer-events: none;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+    .monkey-svg {
+      width: 340px;
+      height: 300px;
+      overflow: visible;
+      transform-origin: 50% 80%;
+      filter: drop-shadow(0 28px 34px rgba(0,0,0,0.52));
+      transition: filter 0.3s ease;
+    }
+    .monkey-stage:hover .monkey-svg {
+      filter: drop-shadow(0 32px 44px rgba(0,0,0,0.62)) drop-shadow(0 0 36px var(--mood-glow));
+    }
+
+    /* Floating FX */
+    .fx-layer { position: absolute; inset: 0; pointer-events: none; z-index: 8; overflow: hidden; }
+    .fx-orb {
+      position: absolute;
+      font-weight: 700;
+      font-size: 20px;
+      animation: riseSoft 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.45));
+    }
+    @keyframes riseSoft {
+      0% { opacity: 0; transform: translate(0, 10px) scale(0.6); }
+      20% { opacity: 0.95; transform: translate(var(--dx1, 6px), -14px) scale(1.05); }
+      100% { opacity: 0; transform: translate(var(--dx2, 26px), -125px) scale(0.8); }
+    }
+
+    /* Monkey Mood Rig */
+    .m-float { transform-origin: 170px 180px; animation: levitate 4.4s ease-in-out infinite; }
+    .m-head { transform-origin: 170px 162px; }
+    .m-tail { transform-origin: 215px 225px; }
+    .m-hp { transform-origin: 170px 135px; transition: transform 0.5s cubic-bezier(0.22,1,0.36,1); }
+    .m-boom { transform-origin: 96px 168px; transform: scale(0) rotate(-25deg); opacity: 0; transition: all 0.38s cubic-bezier(0.34,1.56,0.64,1); }
+    .m-boom.on { transform: scale(1) rotate(0deg); opacity: 1; }
+    .cup-led { transition: fill 0.4s ease, opacity 0.4s ease; }
+
+    .eyes-happy, .eyes-sleep, .eyes-dizzy, .mouth-joy, .mouth-wavy, .mouth-sleep, .sweat, .sparks { opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
+    .eyes-open, .mouth-calm { opacity: 1; transition: opacity 0.25s ease; }
+
+    /* VIBING */
+    .hero-canvas[data-mood="vibing"] .m-head { animation: grooveHead var(--beat-dur, 0.56s) cubic-bezier(0.42,0,0.58,1) infinite; }
+    .hero-canvas[data-mood="vibing"] .m-tail { animation: tailSway 0.8s ease-in-out infinite; }
+    .hero-canvas[data-mood="vibing"] .eyes-open { opacity: 0; }
+    .hero-canvas[data-mood="vibing"] .eyes-happy { opacity: 1; }
+    .hero-canvas[data-mood="vibing"] .mouth-calm { opacity: 0; }
+    .hero-canvas[data-mood="vibing"] .mouth-joy { opacity: 1; }
+
+    /* WAITING */
+    .hero-canvas[data-mood="waiting"] .m-head { animation: lookAround 3.8s ease-in-out infinite; }
+    .hero-canvas[data-mood="waiting"] .m-tail { animation: tailSway 2.6s ease-in-out infinite; }
+
+    /* CONGESTION */
+    .hero-canvas[data-mood="congestion"] .m-head { animation: grooveHead 0.4s ease-in-out infinite; }
+    .hero-canvas[data-mood="congestion"] .sweat { opacity: 1; animation: drip 1.3s ease-in infinite; }
+
+    /* POOR */
+    .hero-canvas[data-mood="poor"] .monkey-svg { animation: microShake 0.16s linear infinite; }
+    .hero-canvas[data-mood="poor"] .eyes-open { opacity: 0; }
+    .hero-canvas[data-mood="poor"] .eyes-dizzy { opacity: 1; }
+    .hero-canvas[data-mood="poor"] .d-l { transform-origin: 142px 146px; animation: slowSpin 1.1s linear infinite; }
+    .hero-canvas[data-mood="poor"] .d-r { transform-origin: 198px 146px; animation: slowSpin 1.1s linear infinite reverse; }
+    .hero-canvas[data-mood="poor"] .mouth-calm { opacity: 0; }
+    .hero-canvas[data-mood="poor"] .mouth-wavy { opacity: 1; }
+    .hero-canvas[data-mood="poor"] .sweat { opacity: 1; animation: drip 0.8s ease-in infinite; }
+    .hero-canvas[data-mood="poor"] .sparks { opacity: 1; animation: twinkle 0.4s ease-in-out infinite alternate; }
+
+    /* SLEEPING */
+    .hero-canvas[data-mood="sleeping"] .m-float { animation: sleepHover 5.2s ease-in-out infinite; }
+    .hero-canvas[data-mood="sleeping"] .m-head { animation: sleepTilt 5.2s ease-in-out infinite; }
+    .hero-canvas[data-mood="sleeping"] .m-hp { transform: translate(14px, -6px) rotate(13deg); }
+    .hero-canvas[data-mood="sleeping"] .eyes-open { opacity: 0; }
+    .hero-canvas[data-mood="sleeping"] .eyes-sleep { opacity: 1; }
+    .hero-canvas[data-mood="sleeping"] .mouth-calm { opacity: 0; }
+    .hero-canvas[data-mood="sleeping"] .mouth-sleep { opacity: 1; }
+
+    .monkey-stage.boop .monkey-svg { animation: boopSpring 0.55s cubic-bezier(0.34,1.56,0.64,1) !important; }
+
+    @keyframes levitate { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @keyframes sleepHover { 0%, 100% { transform: translateY(8px); } 50% { transform: translateY(2px); } }
+    @keyframes sleepTilt { 0%, 100% { transform: rotate(7deg) translateY(5px); } 50% { transform: rotate(10deg) translateY(9px); } }
+    @keyframes grooveHead {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(calc(-9px * var(--bounce, 1))) rotate(3deg); }
+    }
+    @keyframes lookAround {
+      0%, 100% { transform: rotate(-7deg) translateX(-4px); }
+      40% { transform: rotate(7deg) translateX(5px); }
+      72% { transform: rotate(2deg) translateY(-4px); }
+    }
+    @keyframes tailSway { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(14deg); } }
+    @keyframes drip { 0% { transform: translateY(-5px); opacity: 0; } 30% { opacity: 0.95; } 100% { transform: translateY(18px); opacity: 0; } }
+    @keyframes twinkle { from { opacity: 0.35; } to { opacity: 1; } }
+    @keyframes microShake {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-2px, 1px); }
+      50% { transform: translate(2px, -1px); }
+      75% { transform: translate(-1px, -1px); }
+    }
+    @keyframes boopSpring {
+      0% { transform: scale(1,1) translateY(0); }
+      24% { transform: scale(1.07, 0.92) translateY(8px); }
+      56% { transform: scale(0.96, 1.06) translateY(-20px); }
+      100% { transform: scale(1,1) translateY(0); }
+    }
+
+    /* Ultra-clean Blended Packet Stream */
+    .stream-ribbon {
+      width: min(460px, 90%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: -10px;
+      z-index: 6;
+      opacity: 0.92;
+    }
+    .stream-end {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    #streamCanvas { flex: 1; height: 26px; display: block; }
+
+    /* Floating Bottom Glass Control Dock */
+    .dock {
+      margin: 8px auto 2px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.085), rgba(18,15,31,0.58));
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.22),
+        0 20px 55px rgba(0,0,0,0.52);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      z-index: 12;
+      max-width: 98%;
+    }
+    .dock-sep { width: 1px; height: 24px; background: rgba(255,255,255,0.12); margin: 0 2px; }
+    .dock-cta {
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex; align-items: center; gap: 7px;
+      background: linear-gradient(135deg, #D5CEFF, #9B8EFF);
+      color: #120E24;
+      box-shadow: 0 8px 24px rgba(155,142,255,0.38), inset 0 1px 0 rgba(255,255,255,0.7);
+      transition: transform 0.16s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s;
+    }
+    .dock-cta:hover { transform: translateY(-1px) scale(1.02); }
+    .dock-cta:active { transform: scale(0.97); }
+    .dock-cta.stop {
+      background: linear-gradient(135deg, rgba(251,113,133,0.92), rgba(225,29,72,0.85));
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(251,113,133,0.32), inset 0 1px 0 rgba(255,255,255,0.35);
+    }
+
+    .dock-pill {
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-2);
+      background: rgba(255,255,255,0.045);
+      transition: background 0.18s, color 0.18s, transform 0.15s;
+    }
+    .dock-pill:hover { background: rgba(255,255,255,0.11); color: #fff; transform: translateY(-1px); }
+    .dock-pill.on {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.28);
+    }
+    .dock-pill.mood.active {
+      background: color-mix(in srgb, var(--mood-accent) 24%, transparent);
+      color: var(--mood-accent);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mood-accent) 45%, transparent);
+    }
+    .dock-slider {
+      display: flex; align-items: center; gap: 7px; padding: 0 8px;
+      font-size: 11px; color: var(--text-muted);
+    }
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none;
+      width: 78px; height: 4px; border-radius: 99px;
+      background: rgba(255,255,255,0.14); outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.45);
+      cursor: pointer;
+    }
+
+    /* Secondary Views (Floating Frosted Bento) */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 8px;
+    }
+    .glass-card {
+      border-radius: 26px;
+      padding: 20px 22px;
+      background: linear-gradient(155deg, rgba(255,255,255,0.07), rgba(18,15,31,0.46));
+      backdrop-filter: blur(24px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 20px 50px rgba(0,0,0,0.34);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .gc-head { display: flex; align-items: center; justify-content: space-between; }
+    .gc-title { font-size: 15px; font-weight: 700; letter-spacing: -0.015em; }
+    .gc-sub { font-size: 11.5px; color: var(--text-muted); }
+
+    .g-select {
+      width: 100%; padding: 10px 14px; border-radius: 14px;
+      background: rgba(10,8,18,0.52);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+      border: 0; color: var(--text); font-size: 12.5px; outline: none;
+    }
+    .g-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 14px; border-radius: 16px; background: rgba(255,255,255,0.04);
+    }
+    .sw {
+      width: 40px; height: 22px; border-radius: 99px;
+      background: rgba(255,255,255,0.12);
+      position: relative; transition: background 0.25s; flex-shrink: 0;
+    }
+    .sw::after {
+      content: ""; position: absolute; top: 3px; left: 3px;
+      width: 16px; height: 16px; border-radius: 50%; background: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+      transition: transform 0.24s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .sw.on { background: var(--emerald); }
+    .sw.on::after { transform: translateX(18px); }
+
+    .qr-layout { display: grid; grid-template-columns: 218px 1fr; gap: 22px; align-items: center; }
+    .qr-pedestal {
+      background: rgba(248,246,255,0.96);
+      border-radius: 26px;
+      padding: 16px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 40px -10px var(--mood-glow-2);
+      text-align: center;
+    }
+    .qr-pedestal svg { width: 186px; height: 186px; display: block; margin: 0 auto; }
+    .qr-pedestal span { display: block; margin-top: 8px; font-size: 10.5px; font-weight: 700; color: #36304E; }
+    .kv-line {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 14px; border-radius: 14px; background: rgba(255,255,255,0.045);
+    }
+    .kv-k { font-size: 11px; color: var(--text-muted); min-width: 78px; }
+    .kv-v { font-size: 12px; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .log-glass {
+      background: rgba(7,6,13,0.55); border-radius: 18px; padding: 14px 16px;
+      height: 220px; overflow-y: auto; font-size: 11px; line-height: 1.65;
+      box-shadow: inset 0 2px 12px rgba(0,0,0,0.4);
+    }
+
+    /* Floating Taskbar + Glass Tray Popover */
+    .taskbar {
+      position: fixed; inset: auto 0 0 0; height: 46px; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 18px;
+      background: rgba(10, 8, 18, 0.55);
+      backdrop-filter: blur(22px);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      font-size: 11.5px; color: var(--text-muted);
+    }
+    .tb-center {
+      margin: 0 auto; padding: 5px 14px; border-radius: 999px;
+      background: rgba(255,255,255,0.07); color: var(--text); font-weight: 600;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .tray-pill {
+      padding: 5px 12px; border-radius: 999px;
+      background: rgba(255,255,255,0.07); color: var(--text); font-weight: 600;
+      display: flex; align-items: center; gap: 7px;
+    }
+    .tray-pill:hover { background: rgba(255,255,255,0.14); }
+
+    .flyout {
+      position: fixed; right: 18px; bottom: 58px; width: 296px; z-index: 30;
+      border-radius: 26px; padding: 16px;
+      background: linear-gradient(155deg, rgba(35,30,58,0.82), rgba(14,12,24,0.86));
+      backdrop-filter: blur(32px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 30px 70px rgba(0,0,0,0.65);
+      display: flex; flex-direction: column; gap: 12px;
+      opacity: 0; transform: translateY(16px) scale(0.95); pointer-events: none;
+      transition: all 0.28s cubic-bezier(0.22,1,0.36,1);
+    }
+    .flyout.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+
+    .toast-wrap { position: fixed; top: 20px; right: 20px; z-index: 50; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+    .toast {
+      padding: 10px 16px; border-radius: 999px;
+      background: rgba(28, 24, 48, 0.85); backdrop-filter: blur(20px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.2), 0 14px 34px rgba(0,0,0,0.5);
+      font-size: 12px; font-weight: 600;
+      animation: fadeSlide 0.25s ease;
+    }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 900px) {
+      .float-chip { position: static; animation: none; }
+      .bento, .qr-layout { grid-template-columns: 1fr; }
+      .chips-mobile { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Atmospheric cosmos behind floating glass -->
+  <div class="cosmos">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="grain"></div>
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <!-- Floating Glass Shell -->
+  <div class="shell" id="appShell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-gem">
+          <svg width="20" height="20" viewBox="0 0 108 108">
+            <path fill="#C4BCFF" d="M54 20c-19 0-34 15-34 34v18c0 5.5 4.5 10 10 10h7V54c0-9.4 7.6-17 17-17s17 7.6 17 17v28h7c5.5 0 10-4.5 10-10V54c0-19-15-34-34-34z"/>
+            <path fill="#34D399" d="M43 60h5v22h-5zM51.5 50h5v32h-5zM60 58h5v24h-5z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">Driftless</div>
+          <div class="brand-sub">Windows Studio • WASAPI</div>
+        </div>
+      </div>
+
+      <nav class="nav-dock" aria-label="Primary Navigation">
+        <button class="nav-btn active" data-tab="stage" onclick="switchTab('stage')">Stage</button>
+        <button class="nav-btn" data-tab="audio" onclick="switchTab('audio')">Audio</button>
+        <button class="nav-btn" data-tab="pair" onclick="switchTab('pair')">Pair QR</button>
+        <button class="nav-btn" data-tab="stats" onclick="switchTab('stats')">Stats</button>
+      </nav>
+
+      <div class="top-actions">
+        <button class="ghost-pill" id="routePill" onclick="toggleRoute()">Route: LAN</button>
+        <button class="ghost-pill" id="sfxPill" onclick="toggleSfx()">SFX Off</button>
+        <button class="win-round" title="Minimize to tray" onclick="minToTray()">–</button>
+        <button class="win-round close" title="Hide to tray" onclick="minToTray()">×</button>
+      </div>
+    </header>
+
+    <main class="views">
+      <!-- TAB 1: FLOATING MASCOT STAGE -->
+      <section class="view active" id="view-stage">
+        <div class="hero-canvas" id="heroCanvas" data-mood="vibing">
+          <div class="fx-layer" id="fxLayer"></div>
+          <div class="halo-core"></div>
+          <div class="halo-ring"></div>
+          <div class="halo-ring outer"></div>
+          <div class="sonar"></div>
+          <div class="sonar s2"></div>
+          <div class="sonar s3"></div>
+
+          <!-- Floating Glass Parallax Telemetry Chips -->
+          <div class="float-chip fc-tl">
+            <div class="fc-icon">⚡</div>
+            <div>
+              <div class="fc-k">Round-Trip</div>
+              <div class="fc-v tnum" id="fcRtt">11.2 ms</div>
+              <div class="fc-s" id="fcRoute">LAN Direct</div>
+            </div>
+          </div>
+
+          <div class="float-chip fc-tr">
+            <div class="fc-icon">🎧</div>
+            <div>
+              <div class="fc-k">Opus Engine</div>
+              <div class="fc-v tnum" id="fcBr">192 kbps</div>
+              <div class="fc-s" id="fcFec">48 kHz • FEC Off</div>
+            </div>
+          </div>
+
+          <div class="float-chip fc-bl">
+            <div class="fc-icon">〰️</div>
+            <div>
+              <div class="fc-k">Jitter</div>
+              <div class="fc-v tnum" id="fcJit">1.9 ms</div>
+              <div class="fc-s">Drop-Over-Delay</div>
+            </div>
+          </div>
+
+          <div class="float-chip fc-br">
+            <div class="fc-icon">🎙️</div>
+            <div>
+              <div class="fc-k">Phone Mic</div>
+              <div class="fc-v" id="fcMic">Live</div>
+              <div class="fc-s" id="fcMicSub">VB-Cable • A2DP</div>
+            </div>
+          </div>
+
+          <!-- Floating Whisper Status Pill -->
+          <div class="whisper-pill" id="whisperPill">
+            <span class="status-led"></span>
+            <span id="whisperText">Zero-drift groove locked at 11 ms</span>
+          </div>
+
+          <!-- REALISTIC 3D-SHADED MONKEY MASCOT -->
+          <div class="monkey-stage" id="monkeyStage" onclick="boopMonkey()" title="Tap to interact">
+            <div class="monkey-shadow"></div>
+            <svg class="monkey-svg" viewBox="0 0 340 300" aria-label="3D-shaded monkey mascot with studio headphones">
+              <defs>
+                <!-- Studio Fur Gradients (soft plush vinyl look) -->
+                <radialGradient id="furHead" cx="42%" cy="28%" r="68%">
+                  <stop offset="0%" stop-color="#C8875B"/>
+                  <stop offset="46%" stop-color="#8A5230"/>
+                  <stop offset="86%" stop-color="#4A2715"/>
+                  <stop offset="100%" stop-color="#2E160B"/>
+                </radialGradient>
+                <radialGradient id="furBody" cx="45%" cy="24%" r="72%">
+                  <stop offset="0%" stop-color="#A86B43"/>
+                  <stop offset="55%" stop-color="#6B3C22"/>
+                  <stop offset="100%" stop-color="#2C150A"/>
+                </radialGradient>
+                <radialGradient id="furEar" cx="40%" cy="32%" r="68%">
+                  <stop offset="0%" stop-color="#B07045"/>
+                  <stop offset="68%" stop-color="#65381F"/>
+                  <stop offset="100%" stop-color="#351A0C"/>
+                </radialGradient>
+                <radialGradient id="earInner" cx="50%" cy="55%" r="60%">
+                  <stop offset="0%" stop-color="#D99870"/>
+                  <stop offset="70%" stop-color="#B97B55"/>
+                  <stop offset="100%" stop-color="#7D492D"/>
+                </radialGradient>
+                <radialGradient id="skinFace" cx="46%" cy="32%" r="70%">
+                  <stop offset="0%" stop-color="#FCE3C8"/>
+                  <stop offset="52%" stop-color="#ECC098"/>
+                  <stop offset="88%" stop-color="#C98E66"/>
+                  <stop offset="100%" stop-color="#A56C47"/>
+                </radialGradient>
+                <radialGradient id="skinSnout" cx="48%" cy="28%" r="70%">
+                  <stop offset="0%" stop-color="#FFF0DE"/>
+                  <stop offset="58%" stop-color="#F1C7A2"/>
+                  <stop offset="100%" stop-color="#CD936B"/>
+                </radialGradient>
+                <radialGradient id="belly" cx="50%" cy="30%" r="68%">
+                  <stop offset="0%" stop-color="#F8DBBD"/>
+                  <stop offset="70%" stop-color="#D5A076"/>
+                  <stop offset="100%" stop-color="#9A6541"/>
+                </radialGradient>
+                <radialGradient id="blush" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FB7185" stop-opacity="0.58"/>
+                  <stop offset="100%" stop-color="#FB7185" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="irisGrad" cx="40%" cy="34%" r="66%">
+                  <stop offset="0%" stop-color="#5B4B9A"/>
+                  <stop offset="48%" stop-color="#1E1736"/>
+                  <stop offset="100%" stop-color="#090710"/>
+                </radialGradient>
+                <radialGradient id="eyeWhite" cx="42%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="78%" stop-color="#ECE9F6"/>
+                  <stop offset="100%" stop-color="#BEB6D4"/>
+                </radialGradient>
+
+                <!-- Studio Headphone Materials -->
+                <linearGradient id="metalBand" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#7E73BA"/>
+                  <stop offset="28%" stop-color="#DBD6FF"/>
+                  <stop offset="52%" stop-color="#B0A6FF"/>
+                  <stop offset="76%" stop-color="#E7E3FF"/>
+                  <stop offset="100%" stop-color="#6B60A8"/>
+                </linearGradient>
+                <linearGradient id="cupShell" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#3F3862"/>
+                  <stop offset="45%" stop-color="#221E36"/>
+                  <stop offset="100%" stop-color="#0E0C18"/>
+                </linearGradient>
+                <linearGradient id="cushion" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#181524"/>
+                  <stop offset="50%" stop-color="#2D2842"/>
+                  <stop offset="100%" stop-color="#110E1A"/>
+                </linearGradient>
+                <linearGradient id="tailGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#A86B43"/>
+                  <stop offset="60%" stop-color="#6B3C22"/>
+                  <stop offset="100%" stop-color="#33180C"/>
+                </linearGradient>
+                <!-- Soft Top Rim Light -->
+                <linearGradient id="rimLight" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#DCD7FF" stop-opacity="0.55"/>
+                  <stop offset="45%" stop-color="#DCD7FF" stop-opacity="0.06"/>
+                  <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+                </linearGradient>
+                <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="5.5" result="b"/>
+                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <filter id="cupAmbient" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="3.5"/>
+                </filter>
+              </defs>
+
+              <g class="m-float">
+                <!-- Curved 3D Tail -->
+                <g class="m-tail">
+                  <path d="M214 226 C268 224, 286 172, 256 146 C239 131, 222 146, 232 162"
+                        fill="none" stroke="url(#tailGrad)" stroke-width="15" stroke-linecap="round"/>
+                  <path d="M216 222 C264 220, 279 172, 254 149"
+                        fill="none" stroke="#D99B6E" stroke-opacity="0.32" stroke-width="3.5" stroke-linecap="round"/>
+                </g>
+
+                <!-- Torso with Soft Contact AO -->
+                <ellipse cx="170" cy="236" rx="64" ry="48" fill="url(#furBody)"/>
+                <ellipse cx="170" cy="242" rx="40" ry="33" fill="url(#belly)"/>
+                <!-- Neck shadow cast by head -->
+                <ellipse cx="170" cy="204" rx="42" ry="12" fill="#1F0E06" opacity="0.45" filter="url(#cupAmbient)"/>
+                <!-- Subtle rim highlight on shoulders -->
+                <path d="M114 214 C124 196, 144 190, 170 190 C196 190, 216 196, 226 214"
+                      fill="none" stroke="#C4BCFF" stroke-opacity="0.22" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Minimalist Driftless chest emblem -->
+                <rect x="155" y="232" width="30" height="17" rx="8.5" fill="rgba(18,15,31,0.72)" stroke="rgba(196,188,255,0.4)" stroke-width="1.2"/>
+                <rect x="162" y="238" width="2.8" height="5.5" rx="1.4" fill="#34D399"/>
+                <rect x="168.6" y="235" width="2.8" height="11" rx="1.4" fill="#C4BCFF"/>
+                <rect x="175.2" y="237" width="2.8" height="7" rx="1.4" fill="#34D399"/>
+
+                <!-- Rounded resting paws -->
+                <ellipse cx="132" cy="272" rx="22" ry="12.5" fill="url(#furBody)"/>
+                <ellipse cx="208" cy="272" rx="22" ry="12.5" fill="url(#furBody)"/>
+                <ellipse cx="132" cy="268" rx="14" ry="5" fill="#D59A71" opacity="0.24"/>
+                <ellipse cx="208" cy="268" rx="14" ry="5" fill="#D59A71" opacity="0.24"/>
+
+                <!-- HEAD GROUP -->
+                <g class="m-head">
+                  <!-- Sculpted 3D Ears -->
+                  <circle cx="92" cy="148" r="27" fill="url(#furEar)"/>
+                  <circle cx="92" cy="148" r="16.5" fill="url(#earInner)"/>
+                  <circle cx="248" cy="148" r="27" fill="url(#furEar)"/>
+                  <circle cx="248" cy="148" r="16.5" fill="url(#earInner)"/>
+
+                  <!-- Main Volumetric Cranium -->
+                  <ellipse cx="170" cy="148" rx="76" ry="67" fill="url(#furHead)"/>
+                  <!-- Top rim light -->
+                  <ellipse cx="170" cy="148" rx="74" ry="65" fill="none" stroke="url(#rimLight)" stroke-width="4"/>
+
+                  <!-- Sculpted Soft Hair Tuft -->
+                  <path d="M154 84 C160 56, 179 56, 174 83 C182 63, 198 69, 187 88 Z" fill="url(#furHead)"/>
+                  <path d="M161 78 C164 64, 172 62, 172 72" fill="none" stroke="#E4A97E" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+
+                  <!-- Heart-Shaped Plush Face Mask -->
+                  <path d="M170 112 C148 92, 108 109, 112 149 C110 186, 138 205, 170 205 C202 205, 230 186, 228 149 C232 109, 192 92, 170 112 Z"
+                        fill="url(#skinFace)"/>
+                  <!-- Ambient occlusion under brow -->
+                  <ellipse cx="142" cy="142" rx="18" ry="12" fill="#9E623F" opacity="0.18"/>
+                  <ellipse cx="198" cy="142" rx="18" ry="12" fill="#9E623F" opacity="0.18"/>
+
+                  <!-- Soft Muzzle / Snout -->
+                  <ellipse cx="170" cy="171" rx="39" ry="26" fill="url(#skinSnout)"/>
+                  <!-- Specular forehead & cheek softness -->
+                  <ellipse cx="145" cy="119" rx="16" ry="7" fill="#FFFFFF" opacity="0.16" transform="rotate(-14 145 119)"/>
+                  <ellipse cx="127" cy="164" rx="15" ry="9" fill="url(#blush)"/>
+                  <ellipse cx="213" cy="164" rx="15" ry="9" fill="url(#blush)"/>
+
+                  <!-- OPEN GLOSSY EYES (tracks cursor!) -->
+                  <g class="eyes-open">
+                    <circle cx="142" cy="146" r="15" fill="url(#eyeWhite)"/>
+                    <circle cx="198" cy="146" r="15" fill="url(#eyeWhite)"/>
+                    <g id="pupilL">
+                      <circle cx="142" cy="146" r="8.6" fill="url(#irisGrad)"/>
+                      <circle cx="142" cy="146" r="4.4" fill="#090711"/>
+                      <circle cx="145.6" cy="142.2" r="3.1" fill="#FFFFFF"/>
+                      <circle cx="138.8" cy="149.2" r="1.4" fill="#FFFFFF" opacity="0.72"/>
+                    </g>
+                    <g id="pupilR">
+                      <circle cx="198" cy="146" r="15" fill="none"/>
+                      <circle cx="198" cy="146" r="8.6" fill="url(#irisGrad)"/>
+                      <circle cx="198" cy="146" r="4.4" fill="#090711"/>
+                      <circle cx="201.6" cy="142.2" r="3.1" fill="#FFFFFF"/>
+                      <circle cx="194.8" cy="149.2" r="1.4" fill="#FFFFFF" opacity="0.72"/>
+                    </g>
+                  </g>
+
+                  <!-- HAPPY GROOVE EYES -->
+                  <g class="eyes-happy">
+                    <path d="M128 149 Q142 132 156 149" fill="none" stroke="#2D180C" stroke-width="5.2" stroke-linecap="round"/>
+                    <path d="M184 149 Q198 132 212 149" fill="none" stroke="#2D180C" stroke-width="5.2" stroke-linecap="round"/>
+                  </g>
+
+                  <!-- SLEEP EYES -->
+                  <g class="eyes-sleep">
+                    <path d="M129 147 Q142 157 155 147" fill="none" stroke="#3B2011" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M185 147 Q198 157 211 147" fill="none" stroke="#3B2011" stroke-width="4.5" stroke-linecap="round"/>
+                  </g>
+
+                  <!-- DIZZY EYES -->
+                  <g class="eyes-dizzy">
+                    <g class="d-l">
+                      <circle cx="142" cy="146" r="13.5" fill="#F8F5FF" stroke="#3B2011" stroke-width="2"/>
+                      <path d="M142 146 m-8.5 0 a8.5 8.5 0 1 0 17 0 a5 5 0 1 0 -10 0 a2.4 2.4 0 1 0 4.8 0" fill="none" stroke="#FB7185" stroke-width="2.8" stroke-linecap="round"/>
+                    </g>
+                    <g class="d-r">
+                      <circle cx="198" cy="146" r="13.5" fill="#F8F5FF" stroke="#3B2011" stroke-width="2"/>
+                      <path d="M198 146 m-8.5 0 a8.5 8.5 0 1 0 17 0 a5 5 0 1 0 -10 0 a2.4 2.4 0 1 0 4.8 0" fill="none" stroke="#FB7185" stroke-width="2.8" stroke-linecap="round"/>
+                    </g>
+                  </g>
+
+                  <!-- Sculpted Nose -->
+                  <path d="M161 159 Q170 155 179 159 Q177 167 170 167 Q163 167 161 159 Z" fill="#4A2715"/>
+                  <ellipse cx="167.5" cy="159.5" rx="3.2" ry="1.4" fill="#FFFFFF" opacity="0.34"/>
+
+                  <!-- MOUTHS -->
+                  <path class="mouth-calm" d="M152 177 Q170 190 188 177" fill="none" stroke="#532B16" stroke-width="3.6" stroke-linecap="round"/>
+                  <g class="mouth-joy">
+                    <path d="M149 174 Q170 202 191 174 Z" fill="#4B2112"/>
+                    <path d="M157 186 Q170 195 183 186 Q176 181 170 184 Q164 181 157 186 Z" fill="#FB7185"/>
+                  </g>
+                  <path class="mouth-wavy" d="M151 182 Q158 174 164 182 T176 182 T189 182" fill="none" stroke="#532B16" stroke-width="3.6" stroke-linecap="round"/>
+                  <ellipse class="mouth-sleep" cx="170" cy="180" rx="5.5" ry="4.5" fill="#532B16"/>
+
+                  <!-- Translucent Sweat Drop -->
+                  <path class="sweat" d="M226 102 Q235 117 226 124 Q217 117 226 102 Z" fill="#38BDF8" opacity="0.9"/>
+
+                  <!-- Subtle Panic Sparks -->
+                  <g class="sparks" stroke="#FBBF24" stroke-width="3" stroke-linecap="round" filter="url(#softGlow)">
+                    <path d="M62 96 L46 82M74 78 L66 59M278 96 L294 82M266 78 L274 59"/>
+                  </g>
+
+                  <!-- PREMIUM STUDIO HEADPHONES -->
+                  <g class="m-hp">
+                    <!-- Soft Ambient Shadow cast on head -->
+                    <path d="M88 144 C88 60, 252 60, 252 144" fill="none" stroke="#090711" stroke-width="24" opacity="0.32" filter="url(#cupAmbient)"/>
+                    <!-- Brushed Metallic Periwinkle Headband -->
+                    <path d="M84 145 C84 56, 256 56, 256 145" fill="none" stroke="#1E1A30" stroke-width="18" stroke-linecap="round"/>
+                    <path d="M84 145 C84 56, 256 56, 256 145" fill="none" stroke="url(#metalBand)" stroke-width="9" stroke-linecap="round"/>
+                    <!-- Top specular sheen -->
+                    <path d="M126 68 Q170 54 214 68" fill="none" stroke="#FFFFFF" stroke-opacity="0.62" stroke-width="2.2" stroke-linecap="round"/>
+
+                    <!-- Cushion + Outer Cup LEFT -->
+                    <rect x="74" y="114" width="22" height="68" rx="11" fill="url(#cushion)"/>
+                    <rect x="57" y="118" width="28" height="60" rx="14" fill="url(#cupShell)" stroke="rgba(220,215,255,0.45)" stroke-width="1.6"/>
+                    <rect x="65" y="129" width="7" height="38" rx="3.5" class="cup-led" id="ledL" fill="#34D399" filter="url(#softGlow)"/>
+                    <line x1="61" y1="125" x2="61" y2="169" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5" stroke-linecap="round"/>
+
+                    <!-- Cushion + Outer Cup RIGHT -->
+                    <rect x="244" y="114" width="22" height="68" rx="11" fill="url(#cushion)"/>
+                    <rect x="255" y="118" width="28" height="60" rx="14" fill="url(#cupShell)" stroke="rgba(220,215,255,0.45)" stroke-width="1.6"/>
+                    <rect x="268" y="129" width="7" height="38" rx="3.5" class="cup-led" id="ledR" fill="#34D399" filter="url(#softGlow)"/>
+                    <line x1="279" y1="125" x2="279" y2="169" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5" stroke-linecap="round"/>
+
+                    <!-- Sleek Studio Boom Mic (Phone Mic Uplink) -->
+                    <g class="m-boom on" id="boomMic">
+                      <path d="M84 166 C106 196, 130 194, 152 190" fill="none" stroke="rgba(18,15,31,0.9)" stroke-width="7.5" stroke-linecap="round"/>
+                      <path d="M84 166 C106 196, 130 194, 152 190" fill="none" stroke="#9D95C9" stroke-width="2.6" stroke-linecap="round"/>
+                      <rect x="145" y="182" width="18" height="13" rx="6.5" fill="url(#cupShell)" stroke="#34D399" stroke-width="1.6"/>
+                      <circle cx="154" cy="188.5" r="2.6" fill="#34D399" filter="url(#softGlow)"/>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Ultra-Minimal Blended Packet Stream -->
+          <div class="stream-ribbon">
+            <span class="stream-end">WIN WASAPI</span>
+            <canvas id="streamCanvas" width="320" height="26"></canvas>
+            <span class="stream-end">ANDROID OBOE</span>
+          </div>
+        </div>
+
+        <!-- Floating VisionOS / Dribbble Bottom Dock -->
+        <div class="dock" role="toolbar" aria-label="Controls">
+          <button class="dock-cta stop" id="dockPower" onclick="togglePower()">■ Stop</button>
+          <div class="dock-sep"></div>
+          <button class="dock-pill on" id="dockMute" onclick="toggleMute()">🔇 Muted</button>
+          <button class="dock-pill on" id="dockMic" onclick="toggleMic()">🎙 Mic</button>
+          <div class="dock-sep"></div>
+          <button class="dock-pill mood" data-mood="sleeping" onclick="setMood('sleeping')">Sleep</button>
+          <button class="dock-pill mood" data-mood="waiting" onclick="setMood('waiting')">Search</button>
+          <button class="dock-pill mood active" data-mood="vibing" onclick="setMood('vibing')">Vibe</button>
+          <button class="dock-pill mood" data-mood="congestion" onclick="setMood('congestion')">FEC</button>
+          <button class="dock-pill mood" data-mood="poor" onclick="setMood('poor')">Drop</button>
+          <div class="dock-sep"></div>
+          <div class="dock-slider">
+            <span>Energy</span>
+            <input type="range" min="15" max="100" value="72" oninput="setGroove(this.value)" />
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: AUDIO -->
+      <section class="view" id="view-audio">
+        <div class="bento">
+          <div class="glass-card">
+            <div class="gc-head">
+              <div>
+                <div class="gc-title">PC &rarr; Phone Output</div>
+                <div class="gc-sub">WASAPI Loopback • 48 kHz Stereo</div>
+              </div>
+              <span class="ghost-pill on" id="outChip">Phone Only</span>
+            </div>
+            <select class="g-select" onchange="toast('Loopback: ' + this.value)">
+              <option>Speakers (Realtek High Definition Audio)</option>
+              <option>Headphones (USB-C DAC 48 kHz)</option>
+              <option>LG UltraGear (NVIDIA HDMI)</option>
+            </select>
+            <div class="g-row">
+              <div><div style="font-weight:600;">Auto-Mute Windows Speakers</div><div class="gc-sub">Restores original mute state on exit</div></div>
+              <button class="sw on" id="swMute" onclick="toggleMute()"></button>
+            </div>
+            <div class="g-row">
+              <div><div style="font-weight:600;">Opus In-Band FEC</div><div class="gc-sub">Zero added frame lag on Wi-Fi dips</div></div>
+              <button class="sw on" onclick="this.classList.toggle('on'); toast('FEC toggled')"></button>
+            </div>
+            <div class="g-row">
+              <span style="font-weight:600;">Initial Bitrate</span>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <input type="range" min="48" max="320" step="16" value="192" style="width:120px;" oninput="setBaseBr(this.value)" />
+                <span class="mono tnum" id="brLabel">192k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="gc-head">
+              <div>
+                <div class="gc-title">Phone Mic &rarr; Windows</div>
+                <div class="gc-sub">Opus 40 kbps Mono VOIP • A2DP Safe</div>
+              </div>
+              <span class="ghost-pill on" id="vbChip">VB-Cable Ready</span>
+            </div>
+            <select class="g-select">
+              <option>CABLE Input (VB-Audio Virtual Cable)</option>
+              <option>VoiceMeeter Input (VB-Audio)</option>
+            </select>
+            <div class="g-row">
+              <div><div style="font-weight:600;">Enable Virtual Mic Output</div><div class="gc-sub">Routes into Discord, Meet &amp; OBS</div></div>
+              <button class="sw on" id="swMic" onclick="toggleMic()"></button>
+            </div>
+            <div class="g-row">
+              <span style="font-weight:600;">Mic Gain Trim</span>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <input type="range" min="50" max="250" value="100" style="width:120px;" oninput="document.getElementById('gainLbl').textContent=this.value+'%'" />
+                <span class="mono tnum" id="gainLbl">100%</span>
+              </div>
+            </div>
+            <button class="ghost-pill" style="align-self:flex-start;" onclick="toggleVbDemo()">Simulate Missing VB-Cable</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: PAIR QR -->
+      <section class="view" id="view-pair">
+        <div class="glass-card" style="margin-top:8px;">
+          <div class="gc-head">
+            <div>
+              <div class="gc-title">Pair Android Phone</div>
+              <div class="gc-sub">Scan offline with Driftless or copy your LAN / Tailscale route</div>
+            </div>
+            <button class="ghost-pill" onclick="rotateToken()">↻ Rotate Token</button>
+          </div>
+          <div class="qr-layout">
+            <div class="qr-pedestal">
+              <svg id="qrSvg" viewBox="0 0 29 29" shape-rendering="crispEdges"></svg>
+              <span>Prototype QR Preview</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="kv-line"><span class="kv-k">Host</span><span class="kv-v mono">DESKTOP-DRIFT</span><button class="ghost-pill" onclick="copyText('DESKTOP-DRIFT')">Copy</button></div>
+              <div class="kv-line"><span class="kv-k">LAN IP</span><span class="kv-v mono">192.168.1.15:48500</span><button class="ghost-pill" onclick="copyText('192.168.1.15:48500')">Copy</button></div>
+              <div class="kv-line"><span class="kv-k">Tailscale</span><span class="kv-v mono">100.84.19.12:48500</span><button class="ghost-pill" onclick="copyText('100.84.19.12')">Copy</button></div>
+              <div class="kv-line"><span class="kv-k">Token</span><span class="kv-v mono" id="tokText">a9f3c2017b4e8d55</span><button class="ghost-pill" onclick="copyText(state.token)">Copy</button></div>
+              <div class="kv-line"><span class="kv-k">Firewall</span><span class="kv-v mono">UDP 48500, 48501</span><button class="ghost-pill" onclick="copyText('netsh advfirewall firewall add rule name=&quot;Driftless UDP&quot; dir=in action=allow protocol=UDP localport=48500,48501')">Copy Rule</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: STATS -->
+      <section class="view" id="view-stats">
+        <div class="glass-card" style="margin-top:8px;">
+          <div class="gc-head">
+            <div>
+              <div class="gc-title">Live Telemetry Stream</div>
+              <div class="gc-sub">Matches <code class="mono">driftless-pc --json-status</code> NDJSON schema</div>
+            </div>
+            <span class="ghost-pill on mono tnum" id="dropsBadge">0 late drops</span>
+          </div>
+          <div class="log-glass mono" id="jsonLog"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating System Tray Popover -->
+  <div class="flyout" id="flyout">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div style="width:46px;height:46px;border-radius:16px;background:rgba(255,255,255,0.07);display:grid;place-items:center;font-size:24px;" id="flyEmoji">🎧</div>
+      <div style="flex:1;">
+        <div style="font-weight:700;font-size:14px;">Driftless</div>
+        <div style="font-size:11.5px;color:var(--text-muted);" id="flySub">Vibing • 11 ms • 192k</div>
+      </div>
+      <button class="ghost-pill" onclick="restoreWin()">Open</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <button class="dock-cta stop" id="flyPower" style="padding:8px 10px;justify-content:center;font-size:12px;" onclick="togglePower()">■ Stop</button>
+      <button class="dock-pill on" id="flyMute" onclick="toggleMute()">🔇 Muted</button>
+    </div>
+  </div>
+
+  <!-- Subtle Windows 11 Frosted Taskbar -->
+  <footer class="taskbar">
+    <span>Windows 11 Glass Preview</span>
+    <button class="tb-center" onclick="restoreWin()">
+      <span class="status-led" style="width:7px;height:7px;"></span> Driftless
+    </button>
+    <button class="tray-pill" onclick="toggleFlyout()">
+      <span id="trayEmoji">🎧</span> Tray
+    </button>
+  </footer>
+
+  <script>
+    const state = {
+      mood: 'vibing',
+      route: 'lan',
+      mute: true,
+      mic: true,
+      vbOk: true,
+      groove: 72,
+      baseBr: 192,
+      token: 'a9f3c2017b4e8d55',
+      sfx: false,
+      drops: 0,
+      flyOpen: false
+    };
+
+    const MOODS = {
+      sleeping:   { accent: '#A69BFF', glow: 'rgba(139,123,255,0.22)', glow2: 'rgba(196,188,255,0.16)', emoji: '😴', lines: ['Resting peacefully — speakers restored', 'Nap mode until the next beat drops'] },
+      waiting:    { accent: '#38BDF8', glow: 'rgba(56,189,248,0.34)',  glow2: 'rgba(139,123,255,0.24)', emoji: '📡', lines: ['Scanning LAN :48501 for your phone…', 'Ready to pair — open Driftless on Android'] },
+      vibing:     { accent: '#34D399', glow: 'rgba(52,211,153,0.36)',  glow2: 'rgba(196,188,255,0.28)', emoji: '🎧', lines: ['Zero-drift groove locked at 11 ms', 'A2DP stereo crystal clear • Tailscale safe'] },
+      congestion: { accent: '#FBBF24', glow: 'rgba(251,191,36,0.34)',  glow2: 'rgba(196,188,255,0.22)', emoji: '😅', lines: ['Bumpy Wi-Fi — In-Band FEC shielding audio', 'Adaptive step-down holding zero lag'] },
+      poor:       { accent: '#FB7185', glow: 'rgba(251,113,133,0.38)', glow2: 'rgba(251,191,36,0.18)',  emoji: '😵', lines: ['Drop-Over-Delay active — shedding late frames', 'Opus PLC covering packet gaps in real time'] }
+    };
+
+    let actx = null;
+    function chime(freq = 520, dur = 0.08) {
+      if (!state.sfx) return;
+      try {
+        actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(freq, actx.currentTime);
+        o.frequency.exponentialRampToValueAtTime(freq * 1.25, actx.currentTime + dur);
+        g.gain.setValueAtTime(0.055, actx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
+        o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + dur);
+      } catch (_) {}
+    }
+
+    function toast(msg) {
+      const el = document.createElement('div');
+      el.className = 'toast'; el.textContent = msg;
+      document.getElementById('toastWrap').appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .3s'; setTimeout(() => el.remove(), 320); }, 2200);
+    }
+
+    function copyText(txt) {
+      navigator.clipboard?.writeText(txt).catch(() => {});
+      chime(660, 0.08);
+      toast('Copied to clipboard');
+    }
+
+    function switchTab(id) {
+      chime(500, 0.06);
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+      document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + id));
+    }
+
+    function setWhisper(txt) {
+      document.getElementById('whisperText').textContent = txt;
+      const p = document.getElementById('whisperPill');
+      p.classList.remove('pop'); void p.offsetWidth; p.classList.add('pop');
+      setTimeout(() => p.classList.remove('pop'), 280);
+    }
+
+    function spawnFx(sym, color) {
+      const layer = document.getElementById('fxLayer');
+      if (!layer) return;
+      const el = document.createElement('span');
+      el.className = 'fx-orb'; el.textContent = sym; el.style.color = color;
+      el.style.left = (Math.random() < 0.5 ? 28 + Math.random() * 10 : 62 + Math.random() * 10) + '%';
+      el.style.top = (36 + Math.random() * 18) + '%';
+      el.style.setProperty('--dx1', (Math.random() * 20 - 10) + 'px');
+      el.style.setProperty('--dx2', (Math.random() * 54 - 27) + 'px');
+      layer.appendChild(el);
+      setTimeout(() => el.remove(), 2150);
+    }
+
+    function setMood(m) {
+      state.mood = m;
+      const cfg = MOODS[m];
+      const root = document.documentElement.style;
+      root.setProperty('--mood-accent', cfg.accent);
+      root.setProperty('--mood-glow', cfg.glow);
+      root.setProperty('--mood-glow-2', cfg.glow2);
+
+      document.getElementById('heroCanvas').setAttribute('data-mood', m);
+      document.getElementById('ledL').setAttribute('fill', cfg.accent);
+      document.getElementById('ledR').setAttribute('fill', cfg.accent);
+      document.getElementById('flyEmoji').textContent = cfg.emoji;
+      document.getElementById('trayEmoji').textContent = cfg.emoji;
+      document.querySelectorAll('.dock-pill.mood').forEach(b => b.classList.toggle('active', b.dataset.mood === m));
+      setWhisper(cfg.lines[Math.floor(Math.random() * cfg.lines.length)]);
+
+      const p1 = document.getElementById('dockPower'), p2 = document.getElementById('flyPower');
+      if (m === 'sleeping') {
+        p1.className = 'dock-cta'; p1.textContent = '▶ Start';
+        p2.className = 'dock-cta'; p2.textContent = '▶ Start';
+      } else {
+        p1.className = 'dock-cta stop'; p1.textContent = '■ Stop';
+        p2.className = 'dock-cta stop'; p2.textContent = '■ Stop';
+      }
+
+      document.getElementById('boomMic').classList.toggle('on', state.mic && state.vbOk && m !== 'sleeping');
+      chime(m === 'poor' ? 240 : m === 'vibing' ? 600 : 440, 0.09);
+      tick();
+    }
+
+    function togglePower() { setMood(state.mood === 'sleeping' ? 'vibing' : 'sleeping'); }
+    function toggleSfx() {
+      state.sfx = !state.sfx;
+      const el = document.getElementById('sfxPill');
+      el.classList.toggle('on', state.sfx); el.textContent = state.sfx ? 'SFX On' : 'SFX Off';
+      if (state.sfx) chime(620, 0.1);
+    }
+    function toggleRoute() {
+      state.route = state.route === 'lan' ? 'tailscale' : 'lan';
+      document.getElementById('routePill').textContent = 'Route: ' + (state.route === 'tailscale' ? 'Tailscale' : 'LAN');
+      document.getElementById('fcRoute').textContent = state.route === 'tailscale' ? 'Tailscale MTU Safe' : 'LAN Direct';
+      chime(560, 0.07); tick();
+    }
+    function toggleMute() {
+      state.mute = !state.mute;
+      document.getElementById('dockMute').classList.toggle('on', state.mute);
+      document.getElementById('dockMute').textContent = state.mute ? '🔇 Muted' : '🔊 Dual';
+      document.getElementById('swMute').classList.toggle('on', state.mute);
+      document.getElementById('outChip').textContent = state.mute ? 'Phone Only' : 'PC + Phone';
+      document.getElementById('flyMute').textContent = state.mute ? '🔇 Muted' : '🔊 Dual';
+      chime(state.mute ? 380 : 540, 0.07);
+    }
+    function toggleMic() {
+      if (!state.vbOk && !state.mic) { toast('VB-Cable missing — check Audio tab'); return; }
+      state.mic = !state.mic;
+      const active = state.mic && state.vbOk;
+      document.getElementById('dockMic').classList.toggle('on', active);
+      document.getElementById('swMic').classList.toggle('on', active);
+      document.getElementById('boomMic').classList.toggle('on', active && state.mood !== 'sleeping');
+      document.getElementById('fcMic').textContent = active ? 'Live' : 'Muted';
+      chime(active ? 640 : 320, 0.07);
+    }
+    function toggleVbDemo() {
+      state.vbOk = !state.vbOk;
+      if (!state.vbOk) state.mic = false;
+      document.getElementById('vbChip').textContent = state.vbOk ? 'VB-Cable Ready' : 'VB-Cable Missing';
+      document.getElementById('vbChip').classList.toggle('on', state.vbOk);
+      document.getElementById('fcMic').textContent = state.vbOk ? (state.mic ? 'Live' : 'Muted') : 'No Cable';
+      document.getElementById('fcMicSub').textContent = state.vbOk ? 'VB-Cable • A2DP' : 'Install VB-Cable';
+      document.getElementById('boomMic').classList.toggle('on', state.mic && state.vbOk && state.mood !== 'sleeping');
+      toast(state.vbOk ? 'VB-Cable ready' : 'Simulated missing VB-Cable');
+    }
+    function setGroove(v) {
+      state.groove = Number(v);
+      const hc = document.getElementById('heroCanvas');
+      hc.style.setProperty('--beat-dur', (0.9 - (state.groove / 100) * 0.44).toFixed(2) + 's');
+      hc.style.setProperty('--bounce', (0.35 + (state.groove / 100) * 1.05).toFixed(2));
+    }
+    function setBaseBr(v) {
+      state.baseBr = Number(v);
+      document.getElementById('brLabel').textContent = v + 'k';
+      tick();
+    }
+
+    function boopMonkey() {
+      const s = document.getElementById('monkeyStage');
+      s.classList.remove('boop'); void s.offsetWidth; s.classList.add('boop');
+      chime(700, 0.11);
+      ['♪', '♫', '✦'].forEach((sym, i) => setTimeout(() => spawnFx(sym, i % 2 ? '#C4BCFF' : '#34D399'), i * 90));
+      setWhisper('Smooth 48 kHz groove — zero drift ✨');
+    }
+
+    // Smooth Eye Tracking
+    document.addEventListener('mousemove', (e) => {
+      if (state.mood === 'sleeping' || state.mood === 'poor' || state.mood === 'vibing') return;
+      const r = document.getElementById('monkeyStage')?.getBoundingClientRect();
+      if (!r) return;
+      const dx = Math.max(-4.5, Math.min(4.5, (e.clientX - (r.left + r.width / 2)) / 70));
+      const dy = Math.max(-3.5, Math.min(3.5, (e.clientY - (r.top + r.height / 2)) / 70));
+      document.getElementById('pupilL').setAttribute('transform', `translate(${dx.toFixed(1)}, ${dy.toFixed(1)})`);
+      document.getElementById('pupilR').setAttribute('transform', `translate(${dx.toFixed(1)}, ${dy.toFixed(1)})`);
+    });
+
+    // Subtle floating atmosphere particles
+    setInterval(() => {
+      if (state.mood === 'vibing') spawnFx(Math.random() < 0.5 ? '♪' : '♫', Math.random() < 0.5 ? '#34D399' : '#C4BCFF');
+      else if (state.mood === 'sleeping') spawnFx('z', 'rgba(196,188,255,0.75)');
+      else if (state.mood === 'waiting') spawnFx('◦', '#38BDF8');
+      else if (state.mood === 'poor') spawnFx('!', '#FB7185');
+    }, 1050);
+
+    // Blended Packet Stream Canvas
+    const pkts = [];
+    let acc = 0;
+    function drawStream() {
+      const c = document.getElementById('streamCanvas');
+      if (c) {
+        const ctx = c.getContext('2d'), w = c.width, h = c.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const lineGrad = ctx.createLinearGradient(0, 0, w, 0);
+        lineGrad.addColorStop(0, 'rgba(196,188,255,0)');
+        lineGrad.addColorStop(0.5, 'rgba(255,255,255,0.16)');
+        lineGrad.addColorStop(1, 'rgba(52,211,153,0)');
+        ctx.strokeStyle = lineGrad; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2); ctx.stroke();
+
+        if (state.mood !== 'sleeping') {
+          acc++;
+          const gap = state.mood === 'waiting' ? 34 : 11;
+          if (acc >= gap) {
+            acc = 0;
+            const drop = (state.mood === 'poor' && Math.random() < 0.34) || (state.mood === 'congestion' && Math.random() < 0.1);
+            pkts.push({
+              x: -8, y: h / 2, vy: 0, dropAt: drop ? w * (0.35 + Math.random() * 0.32) : 9999,
+              color: MOODS[state.mood].accent, len: state.mood === 'waiting' ? 6 : 16
+            });
+          }
+        }
+        for (let i = pkts.length - 1; i >= 0; i--) {
+          const p = pkts[i];
+          p.x += state.mood === 'poor' ? 2.4 + Math.random() * 1.6 : 3.6;
+          if (p.x >= p.dropAt) { p.vy += 0.32; p.y += p.vy; }
+          const edgeFade = Math.min(1, p.x / 36, (w - p.x) / 36);
+          ctx.globalAlpha = Math.max(0, edgeFade * (1 - (p.y - h / 2) / 18));
+          ctx.fillStyle = p.color;
+          ctx.shadowColor = p.color; ctx.shadowBlur = 10;
+          ctx.beginPath(); ctx.roundRect(p.x, p.y - 2.5, p.len, 5, 3); ctx.fill();
+          ctx.shadowBlur = 0; ctx.globalAlpha = 1;
+          if (p.x > w + 16 || p.y > h + 14) pkts.splice(i, 1);
+        }
+      }
+      requestAnimationFrame(drawStream);
+    }
+
+    function tick() {
+      const m = state.mood;
+      let rtt = 0, jit = 0, loss = 0, br = state.baseBr, fec = false;
+      if (m === 'vibing') { rtt = state.route === 'tailscale' ? 24 + Math.random() * 4 : 10 + Math.random() * 3; jit = 1.4 + Math.random() * 1.2; loss = Math.random() * 0.2; }
+      else if (m === 'congestion') { rtt = 29 + Math.random() * 11; jit = 9 + Math.random() * 4; loss = 0.9 + Math.random() * 1.1; br = Math.min(br, 112); fec = true; }
+      else if (m === 'poor') { rtt = 54 + Math.random() * 20; jit = 19 + Math.random() * 9; loss = 3.1 + Math.random() * 2.8; br = Math.min(br, 64); fec = true; state.drops++; }
+
+      const live = m === 'vibing' || m === 'congestion' || m === 'poor';
+      document.getElementById('fcRtt').textContent = live ? `${rtt.toFixed(1)} ms` : '—';
+      document.getElementById('fcJit').textContent = live ? `${jit.toFixed(1)} ms` : '—';
+      document.getElementById('fcBr').textContent = `${br} kbps`;
+      document.getElementById('fcFec').textContent = `48 kHz • FEC ${fec ? 'On' : 'Off'}`;
+      document.getElementById('dropsBadge').textContent = `${state.drops} late drops`;
+      document.getElementById('flySub').textContent = live ? `${Math.round(rtt)} ms • ${br}k${fec ? '+FEC' : ''}` : MOODS[m].emoji + ' ' + m;
+
+      const log = document.getElementById('jsonLog');
+      if (log) {
+        const div = document.createElement('div');
+        div.style.color = MOODS[m].accent;
+        div.textContent = JSON.stringify({ event: 'telemetry', connected: live, route: state.route, rtt_ms: Number(rtt.toFixed(1)), jitter_ms: Number(jit.toFixed(1)), loss_pct: Number(loss.toFixed(1)), bitrate_kbps: br, fec });
+        log.appendChild(div);
+        while (log.children.length > 26) log.removeChild(log.firstChild);
+        log.scrollTop = log.scrollHeight;
+      }
+    }
+
+    function minToTray() {
+      document.getElementById('appShell').classList.add('minimized');
+      toggleFlyout(true);
+      chime(360, 0.08);
+    }
+    function restoreWin() {
+      document.getElementById('appShell').classList.remove('minimized');
+      toggleFlyout(false);
+      chime(560, 0.08);
+    }
+    function toggleFlyout(force) {
+      state.flyOpen = typeof force === 'boolean' ? force : !state.flyOpen;
+      document.getElementById('flyout').classList.toggle('open', state.flyOpen);
+    }
+
+    function rotateToken() {
+      const h = '0123456789abcdef';
+      state.token = Array.from({ length: 16 }, () => h[Math.floor(Math.random() * 16)]).join('');
+      renderQr(); chime(680, 0.09); toast('Pairing token rotated');
+    }
+    function renderQr() {
+      document.getElementById('tokText').textContent = state.token;
+      const uri = `driftless://192.168.1.15:48500?token=${state.token}&name=DESKTOP-DRIFT&ts=100.84.19.12`;
+      const svg = document.getElementById('qrSvg');
+      const N = 29; let seed = 2166136261;
+      for (let i = 0; i < uri.length; i++) { seed ^= uri.charCodeAt(i); seed = Math.imul(seed, 16777619); }
+      const bit = () => { seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5; return (seed >>> 0) % 2 === 0; };
+      const inF = (r, c) => (r < 8 && c < 8) || (r < 8 && c >= N - 8) || (r >= N - 8 && c < 8);
+      const drawF = (r0, c0) => {
+        let s = '';
+        for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++)
+          if (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4))
+            s += `<rect x="${c0+c}" y="${r0+r}" width="1" height="1" fill="#18142B"/>`;
+        return s;
+      };
+      let out = `<rect width="${N}" height="${N}" fill="#F8F6FF"/>` + drawF(0,0) + drawF(0,N-7) + drawF(N-7,0);
+      for (let r = 0; r < N; r++) for (let c = 0; c < N; c++)
+        if (!inF(r,c) && ((r===6||c===6)?(r+c)%2===0:bit()))
+          out += `<rect x="${c}" y="${r}" width="1" height="1" fill="#18142B"/>`;
+      svg.innerHTML = out;
+    }
+
+    renderQr();
+    setGroove(72);
+    setMood('vibing');
+    setInterval(tick, 950);
+    requestAnimationFrame(drawStream);
+  </script>
+</body>
+</html>

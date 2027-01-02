@@ -8,8 +8,18 @@ Release versioning rules for contributors and AI agents are defined in [`AGENTS.
 
 ## [Unreleased]
 
+## [1.4.0] - 2027-01-02
+
 ### Added
+- **Windows 10/11 PC Solution (`windows/`, `.github/workflows/ci.yml`):**
+  - Native C++20 `driftless-pc.exe` engine using **WASAPI Loopback** (`AUTOCONVERTPCM | SRC_DEFAULT_QUALITY` to `48 kHz` stereo `S16LE`), **MMCSS `"Pro Audio"`** thread priority, safe `IAudioEndpointVolume` mute/restore, **Winsock2** transport with Tailscale `100.64.0.0/10` detection, persistent `%APPDATA%\driftless\token`, and optional **VB-Audio Virtual Cable** Phone Mic → Windows rendering with a `30 ms` hard-capped ring buffer.
+  - Frameless Win32 + **WebView2** desktop app (`driftless-win.exe`) featuring the floating glassmorphic **3D-shaded monkey mascot dashboard** (`windows/ui/`), live outgoing RMS audio energy reactivity, offline ISO/IEC 18004 QR code generator (`qrcode.js`), system tray icon using the Android launcher icon (`driftless.ico`), and optional startup registry toggle.
+  - **Inno Setup 6 Installer & Portable ZIP:** Added `windows/packaging/installer.iss` (`Driftless-Setup-1.4.0-x64.exe`), `driftless.rc` metadata, `build_windows.ps1`, and a `windows-build` GitHub Actions CI job.
+- **Cross-Platform SEO & Website (`README.md`, `docs/`):** Updated `README.md`, `docs/index.html`, `docs/llms.txt`, `docs/sitemap.xml`, and `CONTRIBUTING.md` to cover **Windows 10/11 + Linux (Ubuntu/Debian) + Android** (with macOS noted on the roadmap), plus Windows `.exe` download links.
 - **Project Website & GitHub Pages Deployment (`docs/`, `.github/workflows/pages.yml`):** Added a zero-dependency landing page (`docs/index.html`) matching Driftless's obsidian-periwinkle theme and app icon, with SEO/GEO structured data (`SoftwareApplication` + `FAQPage` JSON-LD, `docs/llms.txt`, `docs/robots.txt`, `docs/sitemap.xml`, IndexNow key + deploy ping), `favicon.svg`, `og-card.png`, and automated GitHub Pages deployment.
+
+### Fixed
+- **Windows High-Resolution `10.0 ms` Audio Pacer (`windows/src/wasapi_capture.cpp`):** Replaced `sleep_for(2ms)` (which hit Windows' `15.6 ms` default tick during silence and allowed bursty loopback sends) with a steady monotonic `CREATE_WAITABLE_TIMER_HIGH_RESOLUTION` waitable timer (`timeBeginPeriod(1)` fallback), eliminating artificial LAN jitter and `4–48 ms` buffer swings.
 - **Animated Use-Case Diagrams & SEO Refinements (`docs/assets/`, `README.md`):** Added three pure SMIL animated SVGs (`usecase-a2dp-mic.svg`, `usecase-drop-over-delay.svg`, `usecase-rescue-dac.svg`) and expanded `README.md` around real-world use cases (A2DP stereo + Phone Mic, Drop-Over-Delay over Tailscale, ASHA/LE Audio hearing-aid relay, and hardware rescue).
 
 ## [1.3.0] - 2026-12-30
@@ -91,7 +101,8 @@ Release versioning rules for contributors and AI agents are defined in [`AGENTS.
   - Binary UDP Wire Protocol v1 specification (`PROTOCOL.md`).
   - MIT License (`LICENSE`, Copyright © 2026 Avik Goon), Usage Policy (`USAGE_POLICY.md`), SEO-friendly `README.md`, and `AGENTS.md`.
 
-[Unreleased]: https://github.com/avik-goon/driftless/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/avik-goon/driftless/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/avik-goon/driftless/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/avik-goon/driftless/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/avik-goon/driftless/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/avik-goon/driftless/compare/v1.1.1...v1.2.0

@@ -1,30 +1,34 @@
-# Driftless — Zero-Lag Wi-Fi & Tailscale PC-to-Android Audio Bridge
+# Driftless — Zero-Lag Wi-Fi & Tailscale PC-to-Android Audio Bridge (Windows & Linux)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Website](https://img.shields.io/badge/Website-Live-BEB5FF)](https://avik-goon.github.io/driftless/)
 [![CI](https://github.com/avik-goon/driftless/actions/workflows/ci.yml/badge.svg)](https://github.com/avik-goon/driftless/actions/workflows/ci.yml)
-[![Release: v1.3.0](https://img.shields.io/badge/Release-v1.3.0-0EA5E9)](https://github.com/avik-goon/driftless/releases)
+[![Release: v1.4.0](https://img.shields.io/badge/Release-v1.4.0-0EA5E9)](https://github.com/avik-goon/driftless/releases)
+[![Platform: Windows 10/11](https://img.shields.io/badge/Windows-10%2F11%20x64%20%7C%20WASAPI-0078D6?logo=windows&logoColor=white)](windows/)
 [![Platform: Ubuntu & Debian](https://img.shields.io/badge/Linux-Ubuntu%20%7C%20Debian-E95420?logo=ubuntu&logoColor=white)](pc/)
 [![Platform: Android 8.0+](https://img.shields.io/badge/Android-8.0%2B%20(API%2026%E2%80%9335)-3DDC84?logo=android&logoColor=white)](android/)
 [![Audio: Opus 48kHz](https://img.shields.io/badge/Audio-Opus%2010ms%20%7C%20Drop--Over--Delay-6C47FF)](PROTOCOL.md)
 [![Author: Avik Goon](https://img.shields.io/badge/Author-Avik%20Goon-1F2937)](https://github.com/avik-goon/driftless)
 
-**An open-source AudioRelay alternative for Linux: stream Ubuntu & Debian PipeWire/PulseAudio sound to your Android phone over Wi-Fi or Tailscale with sub-25 ms latency—and use your phone as a wireless microphone without dropping Bluetooth headphones into mono HFP.**
+**An open-source AudioRelay alternative for Windows & Linux: stream Windows 10/11 (WASAPI) and Ubuntu/Debian (PipeWire/PulseAudio) sound to your Android phone over Wi-Fi or Tailscale with sub-25 ms latency—and use your phone as a wireless microphone without dropping Bluetooth headphones into mono HFP.** *(macOS sender support is planned next.)*
 
-Driftless replaces flaky Linux Bluetooth stacks, broken audio jacks, and range limits with a custom **C++20 + Opus + Oboe/AAudio** binary UDP bridge built around a strict **Drop-Over-Delay** policy: stale packets are dropped immediately instead of building up audio lag.
+Driftless replaces flaky PC Bluetooth stacks, broken audio jacks, and range limits with a custom **C++20 + Opus + Oboe/AAudio** binary UDP bridge built around a strict **Drop-Over-Delay** policy: stale packets are dropped immediately instead of building up audio lag.
 
 > **Website:** Visit [**avik-goon.github.io/driftless**](https://avik-goon.github.io/driftless/) for the visual overview, quick-start installer commands, and comparison guide.
 
 ---
 
-## Download Latest Release (`v1.3.0`)
+## Download Latest Release (`v1.4.0`)
 
-Grab the prebuilt installers directly from [**GitHub Releases (`v1.3.0`)**](https://github.com/avik-goon/driftless/releases/tag/v1.3.0):
+Grab the prebuilt installers directly from [**GitHub Releases (`v1.4.0`)**](https://github.com/avik-goon/driftless/releases/tag/v1.4.0):
 
 | Platform | Package | Direct Download |
 | :--- | :--- | :--- |
-| **Ubuntu / Debian (64-bit `amd64`)** | PC Daemon + GTK3 Tray (`.deb`) | [**Download `driftless-pc_1.3.0_amd64.deb`**](https://github.com/avik-goon/driftless/releases/download/v1.3.0/driftless-pc_1.3.0_amd64.deb) |
-| **Android 8.0+ (API 26–35)** | Signed Release App (`.apk`) | [**Download `driftless-android-1.3.0.apk`**](https://github.com/avik-goon/driftless/releases/download/v1.3.0/driftless-android-1.3.0.apk) |
+| **Windows 10/11 (64-bit `x64`)** | Installer + Floating WebView2 App (`.exe`) | [**Download `Driftless-Setup-1.4.0-x64.exe`**](https://github.com/avik-goon/driftless/releases/download/v1.4.0/Driftless-Setup-1.4.0-x64.exe) |
+| **Windows 10/11 (64-bit `x64`)** | Portable Bundle (`.zip`) | [**Download `driftless-win-x64.zip`**](https://github.com/avik-goon/driftless/releases/download/v1.4.0/driftless-win-x64.zip) |
+| **Ubuntu / Debian (64-bit `amd64`)** | PC Daemon + GTK3 Tray (`.deb`) | [**Download `driftless-pc_1.4.0_amd64.deb`**](https://github.com/avik-goon/driftless/releases/download/v1.4.0/driftless-pc_1.4.0_amd64.deb) |
+| **Android 8.0+ (API 26–35)** | Signed Release App (`.apk`) | [**Download `driftless-android-1.4.0.apk`**](https://github.com/avik-goon/driftless/releases/download/v1.4.0/driftless-android-1.4.0.apk) |
+| **macOS** | CoreAudio Sender | *Planned (Roadmap)* |
 
 > **Tip:** Browse all versions and checksums/notes on the [Releases page](https://github.com/avik-goon/driftless/releases).
 
@@ -32,15 +36,16 @@ Grab the prebuilt installers directly from [**GitHub Releases (`v1.3.0`)**](http
 
 ## Table of Contents
 
-- [Download Latest Release (`v1.3.0`)](#download-latest-release-v130)
+- [Download Latest Release (`v1.4.0`)](#download-latest-release-v140)
 - [Why Driftless?](#why-driftless)
 - [Use Cases & Problems Solved](#use-cases--problems-solved)
 - [How Driftless Compares](#how-driftless-compares)
 - [Key Features](#key-features)
 - [How It Works (Architecture & Protocol)](#how-it-works-architecture--protocol)
 - [Quick Start](#quick-start)
-  - [1. Install on Ubuntu / Debian (`pc/`)](#1-install-on-ubuntu--debian-pc)
-  - [2. Install or Build on Android (`android/`)](#2-install-or-build-on-android-android)
+  - [1. Install on Windows 10/11 (`windows/`)](#1-install-on-windows-1011-windows)
+  - [2. Install on Ubuntu / Debian (`pc/`)](#2-install-on-ubuntu--debian-pc)
+  - [3. Install or Build on Android (`android/`)](#3-install-or-build-on-android-android)
 - [Pairing & Everyday Usage](#pairing--everyday-usage)
 - [CLI Reference (`driftless-pc`)](#cli-reference-driftless-pc)
 - [Project Structure](#project-structure)
@@ -101,6 +106,12 @@ On Linux, activating a Bluetooth headset mic forces **A2DP stereo** down into mu
 
 ## Key Features
 
+### Windows 10/11 PC Sender & App (`windows/`)
+- **C++20 WASAPI Loopback Engine (`driftless-pc.exe`):** Captures desktop audio with `AUTOCONVERTPCM | SRC_DEFAULT_QUALITY` to exact `48 kHz` stereo `S16LE` frames, paced by a **high-resolution `10.0 ms` waitable timer** under **MMCSS `"Pro Audio"`** priority.
+- **Auto-Mute & Device Picker:** Saves and restores original Windows speaker mute state via `IAudioEndpointVolume` on exit, with live capture endpoint selection and dual-listen mode.
+- **Floating Glassmorphic Mascot App (`driftless-win.exe`):** Lightweight native **Win32 + WebView2** shell featuring a reactive 3D-shaded monkey mascot driven by real RMS audio energy, offline ISO/IEC 18004 QR pairing, and system tray controls.
+- **Optional Phone Mic → Windows:** Auto-detects **VB-Audio Virtual Cable** (`CABLE Input`) to expose your phone mic to Discord, Zoom, and OBS with a hard-capped `30 ms` ring buffer.
+
 ### Linux PC Sender (`pc/`)
 - **C++20 Low-Latency Audio Engine:** Captures desktop audio via **PipeWire / PulseAudio** (`libpulse-simple` with dynamic `dlopen` fallback) using a dedicated virtual sink (auto-mutes PC speakers) or `--no-virtual-sink` monitor tap.
 - **Adaptive Opus Bitrate & FEC:** Streams 48 kHz stereo audio in **10 ms frames** and automatically scales between **192 → 128 → 96 → 64 kbps** with **In-Band FEC** based on live receiver telemetry.
@@ -150,23 +161,48 @@ git clone https://github.com/avik-goon/driftless.git
 cd driftless
 ```
 
-### 1. Install on Ubuntu / Debian (`pc/`)
+### 1. Install on Windows 10/11 (`windows/`)
+
+#### Option A: Install Prebuilt `.exe` or Portable `.zip` (Recommended)
+
+Download [**`Driftless-Setup-1.4.0-x64.exe`**](https://github.com/avik-goon/driftless/releases/download/v1.4.0/Driftless-Setup-1.4.0-x64.exe) (or the portable [`driftless-win-x64.zip`](https://github.com/avik-goon/driftless/releases/download/v1.4.0/driftless-win-x64.zip)) and launch **Driftless**.
+
+- **Firewall (if prompted or blocked):** Check the firewall option during setup, or run once in Administrator PowerShell/CMD:
+  ```powershell
+  netsh advfirewall firewall add rule name="Driftless Audio UDP" dir=in action=allow protocol=UDP localport=48500,48501
+  ```
+- **Phone Mic → Windows (Optional):** Install **VB-Audio Virtual Cable** (`CABLE Input` / `CABLE Output`) — Driftless auto-detects it.
+
+#### Option B: Build from Source on Windows
+
+Requires **Visual Studio 2022 Build Tools** (C++ workload), **CMake 3.20+**, and optionally **Inno Setup 6**:
+
+```powershell
+cd windows
+.\packaging\build_windows.ps1
+```
+
+See [`windows/README.md`](windows/README.md) for Windows-specific CLI flags (`--device`, `--mic-device`, `--list-devices`).
+
+---
+
+### 2. Install on Ubuntu / Debian (`pc/`)
 
 #### Option A: Install the Prebuilt `.deb` Package (Recommended)
 
 Use **`apt install ./`** (rather than `dpkg -i`) so Ubuntu/Debian automatically downloads and configures all required audio, GTK3 tray, and QR dependencies in one command:
 
 ```bash
-wget https://github.com/avik-goon/driftless/releases/download/v1.3.0/driftless-pc_1.3.0_amd64.deb
+wget https://github.com/avik-goon/driftless/releases/download/v1.4.0/driftless-pc_1.4.0_amd64.deb
 sudo apt update
-sudo apt install -y ./driftless-pc_1.3.0_amd64.deb
+sudo apt install -y ./driftless-pc_1.4.0_amd64.deb
 ```
 
 Launch **Driftless Audio Bridge** from your desktop application menu or run `driftless-tray` in a terminal.
 
 #### Linux PC Dependencies (for `.deb` / `dpkg -i` / Manual Setup)
 
-If you prefer installing via `sudo dpkg -i driftless-pc_1.3.0_amd64.deb` or want to pre-install all runtime dependencies manually, install:
+If you prefer installing via `sudo dpkg -i driftless-pc_1.4.0_amd64.deb` or want to pre-install all runtime dependencies manually, install:
 
 ```bash
 sudo apt update
@@ -179,7 +215,7 @@ sudo apt install -y \
 - **Audio backend:** `pipewire-pulse` (modern Ubuntu/Debian) or `pulseaudio` (`libpulse0` + `pulseaudio-utils` for virtual sink & `pactl` routing).
 - **System tray & QR pairing UI:** `python3`, `python3-gi`, `gir1.2-gtk-3.0`, `gir1.2-ayatanaappindicator3-0.1`, `gir1.2-notify-0.7`, `python3-qrcode`, `python3-pil`.
 - **Opus codec:** Statically compiled into `driftless-pc` inside the `.deb`, so no extra `libopus` package is required for the prebuilt `.deb`.
-- **Fixing `dpkg -i` dependency errors:** If `sudo dpkg -i driftless-pc_1.3.0_amd64.deb` reports missing packages, run:
+- **Fixing `dpkg -i` dependency errors:** If `sudo dpkg -i driftless-pc_1.4.0_amd64.deb` reports missing packages, run:
   ```bash
   sudo apt-get install -f -y
   ```
@@ -200,7 +236,7 @@ sudo apt install -y build-essential cmake pkg-config libopus-dev libpulse-dev \
 # Build local .deb package:
 cd pc
 ./packaging/build_deb.sh
-sudo apt install -y ./dist/driftless-pc_1.3.0_amd64.deb
+sudo apt install -y ./dist/driftless-pc_1.4.0_amd64.deb
 
 # Or compile and run without installing system-wide:
 cmake -B build -DCMAKE_BUILD_TYPE=Release
@@ -215,14 +251,14 @@ cmake --build build -j"$(nproc)"
 
 ---
 
-### 2. Install or Build on Android (`android/`)
+### 3. Install or Build on Android (`android/`)
 
 #### Option A: Install Prebuilt APK (Recommended)
 
-Download [**`driftless-android-1.3.0.apk`**](https://github.com/avik-goon/driftless/releases/download/v1.3.0/driftless-android-1.3.0.apk) directly on your Android 8.0+ phone and open it to install, or install via ADB:
+Download [**`driftless-android-1.4.0.apk`**](https://github.com/avik-goon/driftless/releases/download/v1.4.0/driftless-android-1.4.0.apk) directly on your Android 8.0+ phone and open it to install, or install via ADB:
 
 ```bash
-adb install -r driftless-android-1.3.0.apk
+adb install -r driftless-android-1.4.0.apk
 ```
 
 #### Option B: Build from Source
@@ -280,6 +316,12 @@ Usage: driftless-pc [options]
 driftless/
 ├── common/                     # Shared binary UDP wire protocol header (protocol.hpp)
 ├── docs/assets/                # Animated SMIL SVG use-case diagrams for README
+├── windows/                    # Windows 10/11 sender (C++20 WASAPI + WebView2 floating app)
+│   ├── include/                # WASAPI capture, VB-Cable mic, Winsock2 sender headers
+│   ├── src/                    # Daemon (main_win.cpp), high-res 10ms pacer, Winsock2 transport
+│   ├── shell/                  # Native Win32 + WebView2 shell & system tray (main_shell.cpp)
+│   ├── ui/                     # Floating glassmorphic mascot dashboard & offline QR encoder
+│   └── packaging/              # driftless.ico, driftless.rc, Inno Setup script & build_windows.ps1
 ├── pc/                         # Linux PC sender (C++20 + GTK3 tray)
 │   ├── include/                # Opus encoder, PulseAudio capture, UDP sender headers
 │   ├── src/                    # Daemon (main.cpp) and GTK3 system tray (tray_ui.py)
@@ -321,6 +363,21 @@ Contributions of all sizes are welcome—from bug reports and Wayland/KDE testin
 ---
 
 ## FAQ & Troubleshooting
+
+<details>
+<summary><strong>Which firewall ports do I need to open on Windows?</strong></summary>
+
+Run once in Administrator PowerShell or Command Prompt (or check the firewall option in `Driftless-Setup-1.4.0-x64.exe`):
+```powershell
+netsh advfirewall firewall add rule name="Driftless Audio UDP" dir=in action=allow protocol=UDP localport=48500,48501
+```
+</details>
+
+<details>
+<summary><strong>How do I use Phone Mic → Windows?</strong></summary>
+
+Install the free **VB-Audio Virtual Cable** driver (`CABLE Input` / `CABLE Output`). Driftless auto-detects `CABLE Input`, decodes your phone's mono Opus uplink with a `30 ms` hard-capped ring buffer, and lets you pick `CABLE Output` as your mic in Discord, Zoom, Meet, or OBS while Bluetooth headphones stay in **A2DP stereo**.
+</details>
 
 <details>
 <summary><strong>Which firewall ports do I need to open on Ubuntu/Debian?</strong></summary>

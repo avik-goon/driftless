@@ -1,5 +1,7 @@
 pc/build/
 pc/dist/
+windows/build/
+windows/dist/
 android/.gradle/
 android/build/
 android/app/build/
@@ -8,4 +10,6 @@ android/local.properties
 android/keystore/
 *.apk
 *.deb
+*.exe
+*.zip
 __pycache__/

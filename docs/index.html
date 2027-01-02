@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Driftless — Zero-Lag Linux to Android Audio Bridge (Wi-Fi &amp; Tailscale)</title>
-  <meta name="description" content="Open-source AudioRelay alternative for Ubuntu &amp; Debian. Stream PipeWire/PulseAudio to Android under 25 ms over Wi-Fi or Tailscale, plus wireless phone mic without Bluetooth mono HFP." />
+  <title>Driftless — Zero-Lag Windows &amp; Linux to Android Audio Bridge (Wi-Fi &amp; Tailscale)</title>
+  <meta name="description" content="Open-source AudioRelay alternative for Windows 10/11 &amp; Ubuntu/Debian. Stream WASAPI or PipeWire/PulseAudio to Android under 25 ms over Wi-Fi or Tailscale, plus wireless phone mic without Bluetooth mono HFP." />
   <meta name="theme-color" content="#0E0D15" />
   <meta name="google-site-verification" content="PwdiIO8VEFdIX-xgRDPTbn-pvJlRxacGrY1vAnjCHXE" />
   <meta name="msvalidate.01" content="7BEF77C1F693A6A20A905EECA4B6503D" />
@@ -15,15 +15,15 @@
   <!-- Open Graph & Twitter Social Cards -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Driftless" />
-  <meta property="og:title" content="Driftless — Zero-Lag Linux to Android Audio Bridge" />
-  <meta property="og:description" content="Sub-25 ms PipeWire &amp; PulseAudio streaming to Android over Wi-Fi or Tailscale, plus a 5-stage Vocal Boost phone microphone without losing Bluetooth A2DP stereo." />
+  <meta property="og:title" content="Driftless — Zero-Lag Windows &amp; Linux to Android Audio Bridge" />
+  <meta property="og:description" content="Sub-25 ms WASAPI &amp; PipeWire streaming to Android over Wi-Fi or Tailscale, plus a 5-stage Vocal Boost phone microphone without losing Bluetooth A2DP stereo." />
   <meta property="og:url" content="https://avik-goon.github.io/driftless/" />
   <meta property="og:image" content="https://avik-goon.github.io/driftless/assets/og-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Driftless — Zero-Lag Linux to Android Audio Bridge" />
-  <meta name="twitter:description" content="Open-source AudioRelay alternative for Linux with Drop-Over-Delay latency (&le; 25 ms), Tailscale MTU-safe UDP, and wireless phone mic." />
+  <meta name="twitter:title" content="Driftless — Zero-Lag Windows &amp; Linux to Android Audio Bridge" />
+  <meta name="twitter:description" content="Open-source AudioRelay alternative for Windows &amp; Linux with Drop-Over-Delay latency (&le; 25 ms), Tailscale MTU-safe UDP, and wireless phone mic. macOS planned." />
   <meta name="twitter:image" content="https://avik-goon.github.io/driftless/assets/og-card.png" />
 
   <!-- Structured Data: SoftwareApplication + FAQPage -->
@@ -34,10 +34,10 @@
       {
         "@type": "SoftwareApplication",
         "name": "Driftless",
-        "description": "Open-source zero-lag Wi-Fi and Tailscale PC-to-Android audio bridge for Ubuntu and Debian (PipeWire/PulseAudio) with bidirectional phone microphone support and Drop-Over-Delay latency control.",
-        "operatingSystem": "Linux (Ubuntu, Debian), Android 8.0+",
+        "description": "Open-source zero-lag Wi-Fi and Tailscale PC-to-Android audio bridge for Windows 10/11 (WASAPI) and Ubuntu/Debian (PipeWire/PulseAudio) with bidirectional phone microphone support and Drop-Over-Delay latency control. macOS sender support planned.",
+        "operatingSystem": "Windows 10/11 (x64), Linux (Ubuntu, Debian), Android 8.0+",
         "applicationCategory": "MultimediaApplication",
-        "softwareVersion": "1.3.0",
+        "softwareVersion": "1.4.0",
         "license": "https://opensource.org/licenses/MIT",
         "url": "https://avik-goon.github.io/driftless/",
         "downloadUrl": "https://github.com/avik-goon/driftless/releases/latest",
@@ -55,6 +55,14 @@
       {
         "@type": "FAQPage",
         "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Driftless work on Windows 10/11 and macOS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes on Windows 10/11 (x64) via WASAPI loopback and a native WebView2 desktop app (Driftless-Setup-1.4.0-x64.exe), with optional VB-Audio Virtual Cable support for Phone Mic to Windows. macOS sender support is planned next."
+            }
+          },
           {
             "@type": "Question",
             "name": "Which firewall ports do I need to open on Ubuntu or Debian?",
@@ -705,7 +713,7 @@
           </span>
           <span>
             <span class="brand-title">Driftless</span>
-            <span class="brand-sub">Audio Bridge · <span data-version-label>v1.3.0</span></span>
+            <span class="brand-sub">Audio Bridge · <span data-version-label>v1.4.0</span></span>
           </span>
         </a>
 
@@ -731,32 +739,39 @@
           <div class="anim-fade-up">
             <div class="status-pill">
               <span class="ping-wrap"><span class="ping-ring"></span><span class="ping-dot"></span></span>
-              <span>Open-Source AudioRelay Alternative for Linux</span>
+              <span>Open-Source AudioRelay Alternative for Windows &amp; Linux</span>
             </div>
 
             <h1 class="hero-h1">
-              Linux Audio on Android.
+              PC Audio on Android.
               <span class="hero-gradient">Sub-25 ms. Zero Drift.</span>
             </h1>
 
             <p class="hero-desc">
-              Stream Ubuntu &amp; Debian PipeWire sound to your phone over Wi-Fi or Tailscale with <strong style="color:var(--text)">Drop-Over-Delay</strong> accuracy—and turn your Android mic into a crystal-clear wireless Linux microphone without forcing Bluetooth headphones into mono HFP.
+              Stream Windows 10/11 (WASAPI) or Ubuntu &amp; Debian (PipeWire) sound to your phone over Wi-Fi or Tailscale with <strong style="color:var(--text)">Drop-Over-Delay</strong> accuracy—and turn your Android mic into a crystal-clear wireless PC microphone without forcing Bluetooth headphones into mono HFP. <span style="color:var(--text-muted)">macOS coming later.</span>
             </p>
 
             <div class="hero-ctas">
-              <a id="cta-deb" href="https://github.com/avik-goon/driftless/releases/download/v1.3.0/driftless-pc_1.3.0_amd64.deb" target="_blank" rel="noopener" class="cta-primary">
+              <a id="cta-win" href="https://github.com/avik-goon/driftless/releases/download/v1.4.0/Driftless-Setup-1.4.0-x64.exe" target="_blank" rel="noopener" class="cta-primary">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
                 </svg>
-                <span>Download Linux .deb</span>
-                <span class="cta-version-tag" data-version-label>v1.3.0</span>
+                <span>Download Windows .exe</span>
+                <span class="cta-version-tag" data-version-label>v1.4.0</span>
               </a>
 
-              <a id="cta-apk" href="https://github.com/avik-goon/driftless/releases/download/v1.3.0/driftless-android-1.3.0.apk" target="_blank" rel="noopener" class="cta-secondary">
+              <a id="cta-deb" href="https://github.com/avik-goon/driftless/releases/download/v1.4.0/driftless-pc_1.4.0_amd64.deb" target="_blank" rel="noopener" class="cta-secondary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
+                </svg>
+                <span>Linux .deb</span>
+              </a>
+
+              <a id="cta-apk" href="https://github.com/avik-goon/driftless/releases/download/v1.4.0/driftless-android-1.4.0.apk" target="_blank" rel="noopener" class="cta-secondary">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#BEB5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>
                 </svg>
-                <span>Get Android .apk</span>
+                <span>Android .apk</span>
                 <span style="font-size:0.75rem; color:var(--text-muted); font-family:ui-monospace,monospace;">8.0+</span>
               </a>
             </div>
@@ -1117,10 +1132,10 @@
               <span>Quick Start</span>
             </div>
             <h2 class="section-h2">Up and Streaming in 60 Seconds</h2>
-            <p class="section-sub">Native <code class="code-inline">.deb</code> packaging for Ubuntu &amp; Debian plus a zero-Play-Services Android APK.</p>
+            <p class="section-sub">Native <code class="code-inline">.exe</code> installer for Windows 10/11, <code class="code-inline">.deb</code> packaging for Ubuntu &amp; Debian, plus a zero-Play-Services Android APK.</p>
           </div>
-          <a id="cta-release-page" href="https://github.com/avik-goon/driftless/releases/tag/v1.3.0" target="_blank" rel="noopener" class="btn-ghost" style="color:var(--periwinkle-soft); padding:0.5rem 0.9rem;">
-            All <span data-version-label>v1.3.0</span> Release Assets &rarr;
+          <a id="cta-release-page" href="https://github.com/avik-goon/driftless/releases/tag/v1.4.0" target="_blank" rel="noopener" class="btn-ghost" style="color:var(--periwinkle-soft); padding:0.5rem 0.9rem;">
+            All <span data-version-label>v1.4.0</span> Release Assets &rarr;
           </a>
         </div>
 
@@ -1129,9 +1144,9 @@
             <div class="step-item highlight">
               <div class="step-num" style="background:var(--periwinkle); color:var(--ink);">01</div>
               <div>
-                <div style="font-size:0.875rem; font-weight:700;">Install the Linux Bridge</div>
+                <div style="font-size:0.875rem; font-weight:700;">Install the Windows or Linux Bridge</div>
                 <p style="margin:0.25rem 0 0; font-size:0.75rem; color:var(--text-2); line-height:1.55;">
-                  Installs <code class="code-inline">driftless-pc</code> (static Opus included) and the GTK3 tray UI via <code class="code-inline">apt</code>.
+                  Run <code class="code-inline">Driftless-Setup.exe</code> on Windows 10/11 or install <code class="code-inline">driftless-pc</code> + GTK3 tray via <code class="code-inline">apt</code> on Ubuntu/Debian.
                 </p>
               </div>
             </div>
@@ -1161,7 +1176,8 @@
             <div aria-hidden="true" class="cmd-sheen"></div>
             <div class="cmd-top">
               <div class="seg-group" role="tablist" aria-label="Install method">
-                <button type="button" onclick="setInstallTab('deb')" id="inst-deb" class="seg-btn active">Ubuntu / Debian</button>
+                <button type="button" onclick="setInstallTab('win')" id="inst-win" class="seg-btn active">Windows</button>
+                <button type="button" onclick="setInstallTab('deb')" id="inst-deb" class="seg-btn">Ubuntu / Debian</button>
                 <button type="button" onclick="setInstallTab('cli')" id="inst-cli" class="seg-btn">Tailscale CLI</button>
                 <button type="button" onclick="setInstallTab('adb')" id="inst-adb" class="seg-btn">Android ADB</button>
               </div>
@@ -1180,7 +1196,7 @@
                 <span class="dot-sm" style="width:0.5rem; height:0.5rem; background:var(--emerald);"></span>
                 <span id="install-meta">Ubuntu 22.04+ · Debian 12+ · PipeWire &amp; PulseAudio</span>
               </span>
-              <span style="font-family:ui-monospace,monospace; color:var(--text-2);">amd64 · <span data-version-label>v1.3.0</span></span>
+              <span style="font-family:ui-monospace,monospace; color:var(--text-2);">x64 / amd64 · <span data-version-label>v1.4.0</span></span>
             </div>
           </div>
         </div>
@@ -1299,8 +1315,8 @@
   </div>
 
   <script>
-    let currentVersion = '1.3.0';
-    let activeInstallTab = 'deb';
+    let currentVersion = '1.4.0';
+    let activeInstallTab = 'win';
 
     const heroModes = {
       lan: {
@@ -1341,6 +1357,19 @@
 
     function getInstallTabs(ver) {
       return {
+        win: {
+          meta: 'Windows 10/11 (x64) · WASAPI Loopback & WebView2 Floating App',
+          lines: [
+            {
+              raw: `netsh advfirewall firewall add rule name="Driftless Audio UDP" dir=in action=allow protocol=UDP localport=48500,48501`,
+              html: `<span style="color:var(--periwinkle)">netsh</span> advfirewall firewall add rule name=<span style="color:var(--emerald)">"Driftless Audio UDP"</span> dir=in action=allow protocol=UDP localport=<span style="color:var(--cyan)">48500,48501</span>`
+            },
+            {
+              raw: `https://github.com/avik-goon/driftless/releases/download/v${ver}/Driftless-Setup-${ver}-x64.exe`,
+              html: `<span style="color:var(--cyan)">https://github.com/avik-goon/driftless/releases/download/v${ver}/Driftless-Setup-${ver}-x64.exe</span>`
+            }
+          ]
+        },
         deb: {
           meta: 'Ubuntu 22.04+ · Debian 12+ · PipeWire & PulseAudio',
           lines: [
@@ -1402,7 +1431,7 @@
         </div>
       `).join('');
 
-      ['deb', 'cli', 'adb'].forEach(k => {
+      ['win', 'deb', 'cli', 'adb'].forEach(k => {
         document.getElementById('inst-' + k).classList.toggle('active', k === key);
       });
     }
@@ -1429,7 +1458,7 @@
       }
     }
 
-    renderInstallTab('deb');
+    renderInstallTab('win');
 
     // Non-blocking sync with latest GitHub Release
     fetch('https://api.github.com/repos/avik-goon/driftless/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
@@ -1440,8 +1469,10 @@
         if (!/^\d+\.\d+\.\d+$/.test(ver)) return;
         currentVersion = ver;
         document.querySelectorAll('[data-version-label]').forEach(el => { el.textContent = 'v' + ver; });
+        const winAsset = (data.assets || []).find(a => a.name.endsWith('.exe'));
         const debAsset = (data.assets || []).find(a => a.name.endsWith('.deb'));
         const apkAsset = (data.assets || []).find(a => a.name.endsWith('.apk'));
+        if (winAsset && document.getElementById('cta-win')) document.getElementById('cta-win').href = winAsset.browser_download_url;
         if (debAsset) document.getElementById('cta-deb').href = debAsset.browser_download_url;
         if (apkAsset) document.getElementById('cta-apk').href = apkAsset.browser_download_url;
         if (data.html_url) document.getElementById('cta-release-page').href = data.html_url;

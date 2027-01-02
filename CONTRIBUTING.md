@@ -6,7 +6,7 @@ Thank you for helping improve **Driftless**! Whether you are fixing a bug, addin
 
 ## Ways to Contribute
 
-- **Report bugs & hardware quirks:** Open a [Bug Report](https://github.com/avik-goon/driftless/issues/new?template=bug_report.yml) with your Linux distro (`PipeWire` vs. `PulseAudio`), Android version/device, and whether you are using LAN Wi-Fi or Tailscale.
+- **Report bugs & hardware quirks:** Open a [Bug Report](https://github.com/avik-goon/driftless/issues/new?template=bug_report.yml) with your OS (`Windows 10/11` or Linux `PipeWire` / `PulseAudio`), Android version/device, and whether you are using LAN Wi-Fi or Tailscale.
 - **Suggest features or platform ports:** Open a [Feature Request](https://github.com/avik-goon/driftless/issues/new?template=feature_request.yml) or start a thread in Discussions.
 - **Pick up starter tasks:** Look for issues labeled [`good first issue`](https://github.com/avik-goon/driftless/labels/good%20first%20issue) or [`help wanted`](https://github.com/avik-goon/driftless/labels/help%20wanted).
 
@@ -17,6 +17,7 @@ Thank you for helping improve **Driftless**! Whether you are fixing a bug, addin
 - [`common/protocol.hpp`](common/protocol.hpp) — Shared binary UDP wire protocol header used by both PC and Android CMake builds.
 - [`PROTOCOL.md`](PROTOCOL.md) — Human-readable wire protocol v1 & adaptive latency specification.
 - [`pc/`](pc/) — C++20 PipeWire/PulseAudio virtual sink & mic daemon (`driftless-pc`), GTK3 system tray (`tray_ui.py`), and `.deb` packaging (`pc/packaging/`).
+- [`windows/`](windows/) — C++20 WASAPI loopback & VB-Cable mic engine (`driftless-pc.exe`), frameless Win32 + WebView2 floating mascot shell (`driftless-win.exe`), and Inno Setup installer (`windows/packaging/`).
 - [`android/`](android/) — Kotlin + Jetpack Compose app and NDK C++20 (`Oboe`/`AAudio` + `Opus` + `voice_dsp.hpp`) audio engine.
 - [`AGENTS.md`](AGENTS.md) — Release versioning policy (applies to human maintainers and AI coding agents).
 
@@ -48,7 +49,19 @@ python3 -m py_compile src/tray_ui.py
 dpkg-deb -I dist/driftless-pc_*.deb
 ```
 
-### 2. Android App (`android/`)
+### 2. Windows PC Sender & App (`windows/`)
+
+Requirements:
+- **Visual Studio 2022 Build Tools** (Desktop development with C++ workload)
+- **CMake 3.20+**
+- **Inno Setup 6** (optional, for `Driftless-Setup-X.Y.Z-x64.exe`)
+
+```powershell
+cd windows
+.\packaging\build_windows.ps1
+```
+
+### 3. Android App (`android/`)
 
 Requirements:
 - **JDK 17**
@@ -66,6 +79,6 @@ cd android
 
 1. **Fork & branch from `main`:** Use clear branch names like `feat/aur-pkgbuild`, `fix/tray-wayland`, or `docs/kde-setup`.
 2. **Keep `common/protocol.hpp` and `PROTOCOL.md` in lockstep:** Any change to packet headers, flags, ports (`48500`/`48501`), or `static_assert` sizes must update both files cleanly.
-3. **Do not bump release versions in feature/fix PRs:** Leave `pc/packaging/build_deb.sh` (`VERSION`), `android/app/build.gradle.kts` (`versionName`/`versionCode`), and git tags untouched unless cutting a release per [`AGENTS.md`](AGENTS.md).
+3. **Do not bump release versions in feature/fix PRs:** Leave `pc/packaging/build_deb.sh` (`VERSION`), `android/app/build.gradle.kts` (`versionName`/`versionCode`), `windows/packaging/driftless.rc`, `windows/packaging/installer.iss`, and git tags untouched unless cutting a release per [`AGENTS.md`](AGENTS.md).
 4. **Update `CHANGELOG.md`:** Add a concise bullet under `## [Unreleased]` for user-visible changes.
 5. **Respect licensing & privacy:** All contributions are licensed under the [MIT License](LICENSE) and must uphold Driftless's zero-telemetry commitment in [`USAGE_POLICY.md`](USAGE_POLICY.md).

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Driftless</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="cosmos"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
+  <div class="grain"></div>
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <div class="shell" id="appShell">
+    <header class="topbar" id="dragBar">
+      <div class="brand">
+        <div class="brand-gem">
+          <svg width="20" height="20" viewBox="0 0 108 108">
+            <path fill="#C4BCFF" d="M54 20c-19 0-34 15-34 34v18c0 5.5 4.5 10 10 10h7V54c0-9.4 7.6-17 17-17s17 7.6 17 17v28h7c5.5 0 10-4.5 10-10V54c0-19-15-34-34-34z"/>
+            <path fill="#34D399" d="M43 60h5v22h-5zM51.5 50h5v32h-5zM60 58h5v24h-5z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">Driftless</div>
+          <div class="brand-sub" id="modeSubtitle">Windows Studio • WASAPI</div>
+        </div>
+      </div>
+
+      <nav class="nav-dock" aria-label="Primary Navigation">
+        <button class="nav-btn active" data-tab="stage">Stage</button>
+        <button class="nav-btn" data-tab="audio">Audio</button>
+        <button class="nav-btn" data-tab="pair">Pair QR</button>
+        <button class="nav-btn" data-tab="stats">Stats</button>
+      </nav>
+
+      <div class="top-actions">
+        <button class="ghost-pill" id="routePill">LAN</button>
+        <button class="ghost-pill" id="sfxPill">SFX Off</button>
+        <button class="win-round" id="btnMin" title="Minimize to tray">–</button>
+        <button class="win-round close" id="btnClose" title="Hide to tray">×</button>
+      </div>
+    </header>
+
+    <main class="views">
+      <!-- STAGE -->
+      <section class="view active" id="view-stage">
+        <div class="hero-canvas" id="heroCanvas" data-mood="waiting">
+          <div class="fx-layer" id="fxLayer"></div>
+          <div class="halo-core"></div>
+          <div class="halo-ring"></div>
+          <div class="halo-ring outer"></div>
+          <div class="sonar"></div><div class="sonar s2"></div><div class="sonar s3"></div>
+
+          <div class="float-chip fc-tl">
+            <div class="fc-icon">⚡</div>
+            <div>
+              <div class="fc-k">Round-Trip</div>
+              <div class="fc-v tnum" id="fcRtt">—</div>
+              <div class="fc-s" id="fcRoute">LAN Direct</div>
+            </div>
+          </div>
+
+          <div class="float-chip fc-tr">
+            <div class="fc-icon">🎧</div>
+            <div>
+              <div class="fc-k">Opus Engine</div>
+              <div class="fc-v tnum" id="fcBr">192 kbps</div>
+              <div class="fc-s" id="fcFec">48 kHz • FEC Off</div>
+            </div>
+          </div>
+
+          <div class="float-chip fc-bl">
+            <div class="fc-icon">〰️</div>
+            <div>
+              <div class="fc-k">Jitter</div>
+              <div class="fc-v tnum" id="fcJit">—</div>
+              <div class="fc-s" id="fcLoss">0.0% loss</div>
+            </div>
+          </div>
+
+          <div class="float-chip fc-br">
+            <div class="fc-icon">🎙️</div>
+            <div>
+              <div class="fc-k">Phone Mic</div>
+              <div class="fc-v" id="fcMic">Ready</div>
+              <div class="fc-s" id="fcMicSub">VB-Cable check</div>
+            </div>
+          </div>
+
+          <div class="whisper-pill" id="whisperPill">
+            <span class="status-led"></span>
+            <span id="whisperText">Scanning LAN :48501 for your phone…</span>
+          </div>
+
+          <!-- 3D-shaded Monkey Mascot -->
+          <div class="monkey-stage" id="monkeyStage" title="Click to interact">
+            <div class="monkey-shadow"></div>
+            <svg class="monkey-svg" viewBox="0 0 340 300" aria-label="Driftless monkey mascot">
+              <defs>
+                <radialGradient id="furHead" cx="42%" cy="28%" r="68%">
+                  <stop offset="0%" stop-color="#C8875B"/><stop offset="46%" stop-color="#8A5230"/>
+                  <stop offset="86%" stop-color="#4A2715"/><stop offset="100%" stop-color="#2E160B"/>
+                </radialGradient>
+                <radialGradient id="furBody" cx="45%" cy="24%" r="72%">
+                  <stop offset="0%" stop-color="#A86B43"/><stop offset="55%" stop-color="#6B3C22"/><stop offset="100%" stop-color="#2C150A"/>
+                </radialGradient>
+                <radialGradient id="furEar" cx="40%" cy="32%" r="68%">
+                  <stop offset="0%" stop-color="#B07045"/><stop offset="68%" stop-color="#65381F"/><stop offset="100%" stop-color="#351A0C"/>
+                </radialGradient>
+                <radialGradient id="earInner" cx="50%" cy="55%" r="60%">
+                  <stop offset="0%" stop-color="#D99870"/><stop offset="70%" stop-color="#B97B55"/><stop offset="100%" stop-color="#7D492D"/>
+                </radialGradient>
+                <radialGradient id="skinFace" cx="46%" cy="32%" r="70%">
+                  <stop offset="0%" stop-color="#FCE3C8"/><stop offset="52%" stop-color="#ECC098"/>
+                  <stop offset="88%" stop-color="#C98E66"/><stop offset="100%" stop-color="#A56C47"/>
+                </radialGradient>
+                <radialGradient id="skinSnout" cx="48%" cy="28%" r="70%">
+                  <stop offset="0%" stop-color="#FFF0DE"/><stop offset="58%" stop-color="#F1C7A2"/><stop offset="100%" stop-color="#CD936B"/>
+                </radialGradient>
+                <radialGradient id="belly" cx="50%" cy="30%" r="68%">
+                  <stop offset="0%" stop-color="#F8DBBD"/><stop offset="70%" stop-color="#D5A076"/><stop offset="100%" stop-color="#9A6541"/>
+                </radialGradient>
+                <radialGradient id="blush" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FB7185" stop-opacity="0.58"/><stop offset="100%" stop-color="#FB7185" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="irisGrad" cx="40%" cy="34%" r="66%">
+                  <stop offset="0%" stop-color="#5B4B9A"/><stop offset="48%" stop-color="#1E1736"/><stop offset="100%" stop-color="#090710"/>
+                </radialGradient>
+                <radialGradient id="eyeWhite" cx="42%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#FFFFFF"/><stop offset="78%" stop-color="#ECE9F6"/><stop offset="100%" stop-color="#BEB6D4"/>
+                </radialGradient>
+                <linearGradient id="metalBand" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#7E73BA"/><stop offset="28%" stop-color="#DBD6FF"/>
+                  <stop offset="52%" stop-color="#B0A6FF"/><stop offset="76%" stop-color="#E7E3FF"/><stop offset="100%" stop-color="#6B60A8"/>
+                </linearGradient>
+                <linearGradient id="cupShell" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#3F3862"/><stop offset="45%" stop-color="#221E36"/><stop offset="100%" stop-color="#0E0C18"/>
+                </linearGradient>
+                <linearGradient id="cushion" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#181524"/><stop offset="50%" stop-color="#2D2842"/><stop offset="100%" stop-color="#110E1A"/>
+                </linearGradient>
+                <linearGradient id="tailGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#A86B43"/><stop offset="60%" stop-color="#6B3C22"/><stop offset="100%" stop-color="#33180C"/>
+                </linearGradient>
+                <linearGradient id="rimLight" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#DCD7FF" stop-opacity="0.55"/><stop offset="45%" stop-color="#DCD7FF" stop-opacity="0.06"/><stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+                </linearGradient>
+                <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="5.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <filter id="cupAmbient" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.5"/></filter>
+              </defs>
+
+              <g class="m-float">
+                <g class="m-tail">
+                  <path d="M214 226 C268 224, 286 172, 256 146 C239 131, 222 146, 232 162" fill="none" stroke="url(#tailGrad)" stroke-width="15" stroke-linecap="round"/>
+                  <path d="M216 222 C264 220, 279 172, 254 149" fill="none" stroke="#D99B6E" stroke-opacity="0.32" stroke-width="3.5" stroke-linecap="round"/>
+                </g>
+
+                <ellipse cx="170" cy="236" rx="64" ry="48" fill="url(#furBody)"/>
+                <ellipse cx="170" cy="242" rx="40" ry="33" fill="url(#belly)"/>
+                <ellipse cx="170" cy="204" rx="42" ry="12" fill="#1F0E06" opacity="0.45" filter="url(#cupAmbient)"/>
+                <rect x="155" y="232" width="30" height="17" rx="8.5" fill="rgba(18,15,31,0.72)" stroke="rgba(196,188,255,0.4)" stroke-width="1.2"/>
+                <rect x="162" y="238" width="2.8" height="5.5" rx="1.4" fill="#34D399"/>
+                <rect x="168.6" y="235" width="2.8" height="11" rx="1.4" fill="#C4BCFF"/>
+                <rect x="175.2" y="237" width="2.8" height="7" rx="1.4" fill="#34D399"/>
+                <ellipse cx="132" cy="272" rx="22" ry="12.5" fill="url(#furBody)"/>
+                <ellipse cx="208" cy="272" rx="22" ry="12.5" fill="url(#furBody)"/>
+
+                <g class="m-head">
+                  <circle cx="92" cy="148" r="27" fill="url(#furEar)"/>
+                  <circle cx="92" cy="148" r="16.5" fill="url(#earInner)"/>
+                  <circle cx="248" cy="148" r="27" fill="url(#furEar)"/>
+                  <circle cx="248" cy="148" r="16.5" fill="url(#earInner)"/>
+                  <ellipse cx="170" cy="148" rx="76" ry="67" fill="url(#furHead)"/>
+                  <ellipse cx="170" cy="148" rx="74" ry="65" fill="none" stroke="url(#rimLight)" stroke-width="4"/>
+                  <path d="M154 84 C160 56, 179 56, 174 83 C182 63, 198 69, 187 88 Z" fill="url(#furHead)"/>
+                  <path d="M170 112 C148 92, 108 109, 112 149 C110 186, 138 205, 170 205 C202 205, 230 186, 228 149 C232 109, 192 92, 170 112 Z" fill="url(#skinFace)"/>
+                  <ellipse cx="170" cy="171" rx="39" ry="26" fill="url(#skinSnout)"/>
+                  <ellipse cx="145" cy="119" rx="16" ry="7" fill="#FFFFFF" opacity="0.16" transform="rotate(-14 145 119)"/>
+                  <ellipse cx="127" cy="164" rx="15" ry="9" fill="url(#blush)"/>
+                  <ellipse cx="213" cy="164" rx="15" ry="9" fill="url(#blush)"/>
+
+                  <g class="eyes-open">
+                    <circle cx="142" cy="146" r="15" fill="url(#eyeWhite)"/>
+                    <circle cx="198" cy="146" r="15" fill="url(#eyeWhite)"/>
+                    <g id="pupilL"><circle cx="142" cy="146" r="8.6" fill="url(#irisGrad)"/><circle cx="142" cy="146" r="4.4" fill="#090711"/><circle cx="145.6" cy="142.2" r="3.1" fill="#FFFFFF"/></g>
+                    <g id="pupilR"><circle cx="198" cy="146" r="8.6" fill="url(#irisGrad)"/><circle cx="198" cy="146" r="4.4" fill="#090711"/><circle cx="201.6" cy="142.2" r="3.1" fill="#FFFFFF"/></g>
+                  </g>
+                  <g class="eyes-happy">
+                    <path d="M128 149 Q142 132 156 149" fill="none" stroke="#2D180C" stroke-width="5.2" stroke-linecap="round"/>
+                    <path d="M184 149 Q198 132 212 149" fill="none" stroke="#2D180C" stroke-width="5.2" stroke-linecap="round"/>
+                  </g>
+                  <g class="eyes-sleep">
+                    <path d="M129 147 Q142 157 155 147" fill="none" stroke="#3B2011" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M185 147 Q198 157 211 147" fill="none" stroke="#3B2011" stroke-width="4.5" stroke-linecap="round"/>
+                  </g>
+                  <g class="eyes-dizzy">
+                    <g class="d-l"><circle cx="142" cy="146" r="13.5" fill="#F8F5FF" stroke="#3B2011" stroke-width="2"/><path d="M142 146 m-8.5 0 a8.5 8.5 0 1 0 17 0 a5 5 0 1 0 -10 0 a2.4 2.4 0 1 0 4.8 0" fill="none" stroke="#FB7185" stroke-width="2.8" stroke-linecap="round"/></g>
+                    <g class="d-r"><circle cx="198" cy="146" r="13.5" fill="#F8F5FF" stroke="#3B2011" stroke-width="2"/><path d="M198 146 m-8.5 0 a8.5 8.5 0 1 0 17 0 a5 5 0 1 0 -10 0 a2.4 2.4 0 1 0 4.8 0" fill="none" stroke="#FB7185" stroke-width="2.8" stroke-linecap="round"/></g>
+                  </g>
+
+                  <path d="M161 159 Q170 155 179 159 Q177 167 170 167 Q163 167 161 159 Z" fill="#4A2715"/>
+                  <ellipse cx="167.5" cy="159.5" rx="3.2" ry="1.4" fill="#FFFFFF" opacity="0.34"/>
+                  <path class="mouth-calm" d="M152 177 Q170 190 188 177" fill="none" stroke="#532B16" stroke-width="3.6" stroke-linecap="round"/>
+                  <g class="mouth-joy"><path d="M149 174 Q170 202 191 174 Z" fill="#4B2112"/><path d="M157 186 Q170 195 183 186 Q176 181 170 184 Q164 181 157 186 Z" fill="#FB7185"/></g>
+                  <path class="mouth-wavy" d="M151 182 Q158 174 164 182 T176 182 T189 182" fill="none" stroke="#532B16" stroke-width="3.6" stroke-linecap="round"/>
+                  <ellipse class="mouth-sleep" cx="170" cy="180" rx="5.5" ry="4.5" fill="#532B16"/>
+                  <path class="sweat" d="M226 102 Q235 117 226 124 Q217 117 226 102 Z" fill="#38BDF8" opacity="0.9"/>
+                  <g class="sparks" stroke="#FBBF24" stroke-width="3" stroke-linecap="round" filter="url(#softGlow)">
+                    <path d="M62 96 L46 82M74 78 L66 59M278 96 L294 82M266 78 L274 59"/>
+                  </g>
+
+                  <g class="m-hp">
+                    <path d="M88 144 C88 60, 252 60, 252 144" fill="none" stroke="#090711" stroke-width="24" opacity="0.32" filter="url(#cupAmbient)"/>
+                    <path d="M84 145 C84 56, 256 56, 256 145" fill="none" stroke="#1E1A30" stroke-width="18" stroke-linecap="round"/>
+                    <path d="M84 145 C84 56, 256 56, 256 145" fill="none" stroke="url(#metalBand)" stroke-width="9" stroke-linecap="round"/>
+                    <path d="M126 68 Q170 54 214 68" fill="none" stroke="#FFFFFF" stroke-opacity="0.62" stroke-width="2.2" stroke-linecap="round"/>
+                    <rect x="74" y="114" width="22" height="68" rx="11" fill="url(#cushion)"/>
+                    <rect x="57" y="118" width="28" height="60" rx="14" fill="url(#cupShell)" stroke="rgba(220,215,255,0.45)" stroke-width="1.6"/>
+                    <rect x="65" y="129" width="7" height="38" rx="3.5" class="cup-led" id="ledL" fill="#38BDF8" filter="url(#softGlow)"/>
+                    <rect x="244" y="114" width="22" height="68" rx="11" fill="url(#cushion)"/>
+                    <rect x="255" y="118" width="28" height="60" rx="14" fill="url(#cupShell)" stroke="rgba(220,215,255,0.45)" stroke-width="1.6"/>
+                    <rect x="268" y="129" width="7" height="38" rx="3.5" class="cup-led" id="ledR" fill="#38BDF8" filter="url(#softGlow)"/>
+                    <g class="m-boom" id="boomMic">
+                      <path d="M84 166 C106 196, 130 194, 152 190" fill="none" stroke="rgba(18,15,31,0.9)" stroke-width="7.5" stroke-linecap="round"/>
+                      <path d="M84 166 C106 196, 130 194, 152 190" fill="none" stroke="#9D95C9" stroke-width="2.6" stroke-linecap="round"/>
+                      <rect x="145" y="182" width="18" height="13" rx="6.5" fill="url(#cupShell)" stroke="#34D399" stroke-width="1.6"/>
+                      <circle cx="154" cy="188.5" r="2.6" fill="#34D399" filter="url(#softGlow)"/>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div class="stream-ribbon">
+            <span class="stream-end">WIN WASAPI</span>
+            <canvas id="streamCanvas" width="320" height="24"></canvas>
+            <span class="stream-end">ANDROID OBOE</span>
+          </div>
+        </div>
+
+        <div class="dock" role="toolbar">
+          <button class="dock-cta stop" id="dockPower">■ Stop</button>
+          <div class="dock-sep"></div>
+          <button class="dock-pill on" id="dockMute">🔇 Muted</button>
+          <button class="dock-pill on" id="dockMic">🎙 Mic</button>
+          <button class="dock-pill" id="dockQrBtn">QR Pair</button>
+          <div class="demo-strip" id="demoStrip">
+            <div class="dock-sep"></div>
+            <button class="dock-pill mood" data-mood="sleeping">Sleep</button>
+            <button class="dock-pill mood active" data-mood="waiting">Search</button>
+            <button class="dock-pill mood" data-mood="vibing">Vibe</button>
+            <button class="dock-pill mood" data-mood="congestion">FEC</button>
+            <button class="dock-pill mood" data-mood="poor">Drop</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- AUDIO -->
+      <section class="view" id="view-audio">
+        <div class="bento">
+          <div class="glass-card">
+            <div class="gc-head">
+              <div><div class="gc-title">PC &rarr; Phone Output</div><div class="gc-sub">WASAPI Loopback • 48 kHz Stereo</div></div>
+              <span class="ghost-pill on" id="outChip">Phone Only</span>
+            </div>
+            <select class="g-select" id="captureSelect"></select>
+            <div class="g-row">
+              <div><div style="font-weight:600;">Auto-Mute Windows Speakers</div><div class="gc-sub">Restores original state on exit</div></div>
+              <button class="sw on" id="swMute"></button>
+            </div>
+            <div class="g-row">
+              <div><div style="font-weight:600;">Opus In-Band FEC</div><div class="gc-sub">Zero added lag on Wi-Fi dips</div></div>
+              <button class="sw on" id="swFec"></button>
+            </div>
+            <div class="g-row">
+              <span style="font-weight:600;">Initial Bitrate</span>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <input type="range" id="brSlider" min="48" max="320" step="16" value="192" style="width:116px;" />
+                <span class="mono tnum" id="brLabel">192k</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="gc-head">
+              <div><div class="gc-title">Phone Mic &rarr; Windows</div><div class="gc-sub">Opus 40 kbps Mono VOIP • A2DP Safe</div></div>
+              <span class="ghost-pill warn" id="vbChip">Checking…</span>
+            </div>
+            <select class="g-select" id="micSelect"></select>
+            <div class="g-row">
+              <div><div style="font-weight:600;">Enable Virtual Mic Output</div><div class="gc-sub">Routes into Discord, Meet &amp; OBS</div></div>
+              <button class="sw on" id="swMic"></button>
+            </div>
+            <div class="g-row">
+              <span style="font-weight:600;">Mic Gain Trim</span>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <input type="range" id="gainSlider" min="50" max="250" value="100" style="width:116px;" />
+                <span class="mono tnum" id="gainLbl">100%</span>
+              </div>
+            </div>
+            <div class="g-row">
+              <div><div style="font-weight:600;">Run on Windows Startup</div><div class="gc-sub">Starts silently in the system tray</div></div>
+              <button class="sw" id="swStartup"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAIR QR -->
+      <section class="view" id="view-pair">
+        <div class="glass-card" style="margin-top:8px;">
+          <div class="gc-head">
+            <div><div class="gc-title">Pair Android Phone</div><div class="gc-sub">Real offline scannable QR code (ISO/IEC 18004)</div></div>
+            <div style="display:flex;gap:7px;">
+              <button class="ghost-pill" id="btnPrivate">Private: Off</button>
+              <button class="ghost-pill" id="btnRotate">↻ Rotate Token</button>
+            </div>
+          </div>
+          <div class="qr-layout">
+            <div class="qr-pedestal">
+              <svg id="qrSvg" aria-label="Scannable Driftless pairing QR"></svg>
+              <span>Scan with Driftless Android</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:9px;">
+              <div class="kv-line"><span class="kv-k">Host</span><span class="kv-v mono" id="kvHost">—</span><button class="ghost-pill" data-copy="kvHost">Copy</button></div>
+              <div class="kv-line"><span class="kv-k">LAN IP</span><span class="kv-v mono" id="kvLan">—</span><button class="ghost-pill" data-copy="kvLan">Copy</button></div>
+              <div class="kv-line"><span class="kv-k">Tailscale</span><span class="kv-v mono" id="kvTs">—</span><button class="ghost-pill" data-copy="kvTs">Copy</button></div>
+              <div class="kv-line"><span class="kv-k">Token</span><span class="kv-v mono" id="kvTok">—</span><button class="ghost-pill" data-copy="kvTok">Copy</button></div>
+              <div class="kv-line"><span class="kv-k">Firewall</span><span class="kv-v mono">UDP 48500, 48501</span><button class="ghost-pill" id="btnFwCopy">Copy Rule</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATS -->
+      <section class="view" id="view-stats">
+        <div class="glass-card" style="margin-top:8px;">
+          <div class="gc-head">
+            <div><div class="gc-title">Live Telemetry Stream</div><div class="gc-sub">NDJSON events from <code class="mono">driftless-pc.exe --json-status</code></div></div>
+            <span class="ghost-pill on mono tnum" id="dropsBadge">0 late drops</span>
+          </div>
+          <div class="log-glass mono" id="jsonLog"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="qrcode.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -80,3 +80,22 @@ jobs:
         with:
           name: driftless-android-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
+  windows-build:
+    name: Windows PC (WASAPI + WebView2)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build driftless-pc.exe, driftless-win.exe, and portable zip
+        shell: pwsh
+        run: |
+          cd windows
+          ./packaging/build_windows.ps1
+
+      - name: Upload Windows portable zip artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: driftless-win-x64-zip
+          path: windows/dist/driftless-win-x64.zip

@@ -4,7 +4,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PC_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 PKG_NAME="driftless-pc"
-VERSION="1.3.0"
+VERSION="1.4.0"
 ARCH="$(dpkg --print-architecture)"
 OUT_DIR="$PC_DIR/dist"
 STAGE="$OUT_DIR/${PKG_NAME}_${VERSION}_${ARCH}"
