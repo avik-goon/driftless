@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Driftless — Zero-Lag Windows &amp; Linux to Android Audio Bridge (Wi-Fi &amp; Tailscale)</title>
-  <meta name="description" content="Open-source AudioRelay alternative for Windows 10/11 &amp; Ubuntu/Debian. Stream WASAPI or PipeWire/PulseAudio to Android under 25 ms over Wi-Fi or Tailscale, plus wireless phone mic without Bluetooth mono HFP." />
+  <title>Driftless — Wireless PC Audio to Android for Windows &amp; Linux</title>
+  <meta name="description" content="Free, open-source AudioRelay alternative for Windows 10/11 and Linux (Ubuntu &amp; Debian). Turn your Android phone into lag-free wireless headphones and a crisp wireless mic over Wi-Fi or Tailscale." />
   <meta name="theme-color" content="#07060D" />
   <meta name="google-site-verification" content="PwdiIO8VEFdIX-xgRDPTbn-pvJlRxacGrY1vAnjCHXE" />
   <meta name="msvalidate.01" content="7BEF77C1F693A6A20A905EECA4B6503D" />
@@ -12,18 +12,18 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="apple-touch-icon" href="assets/favicon.svg" />
 
-  <!-- Open Graph & Twitter Social Cards -->
+  <!-- Open Graph & Twitter Cards -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Driftless" />
-  <meta property="og:title" content="Driftless — Zero-Lag Windows &amp; Linux to Android Audio Bridge" />
-  <meta property="og:description" content="Sub-25 ms WASAPI &amp; PipeWire streaming to Android over Wi-Fi or Tailscale, plus a 5-stage Vocal Boost phone microphone without losing Bluetooth A2DP stereo." />
+  <meta property="og:title" content="Driftless — Wireless PC Audio &amp; Mic for Android" />
+  <meta property="og:description" content="Turn your Android phone into lag-free wireless headphones for Windows &amp; Linux—plus a clear wireless mic that keeps your earbuds in stereo. Free &amp; private." />
   <meta property="og:url" content="https://avik-goon.github.io/driftless/" />
   <meta property="og:image" content="https://avik-goon.github.io/driftless/assets/og-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Driftless — Zero-Lag Windows &amp; Linux to Android Audio Bridge" />
-  <meta name="twitter:description" content="Open-source AudioRelay alternative for Windows &amp; Linux with Drop-Over-Delay latency (&le; 25 ms), Tailscale MTU-safe UDP, and wireless phone mic. macOS planned." />
+  <meta name="twitter:title" content="Driftless — Wireless PC Audio &amp; Mic for Android" />
+  <meta name="twitter:description" content="Free, open-source wireless audio bridge for Windows 10/11, Linux, and Android. Zero lag, zero accounts, zero cloud. macOS coming soon." />
   <meta name="twitter:image" content="https://avik-goon.github.io/driftless/assets/og-card.png" />
 
   <!-- Structured Data: SoftwareApplication + FAQPage -->
@@ -34,7 +34,7 @@
       {
         "@type": "SoftwareApplication",
         "name": "Driftless",
-        "description": "Open-source zero-lag Wi-Fi and Tailscale PC-to-Android audio bridge for Windows 10/11 (WASAPI) and Ubuntu/Debian (PipeWire/PulseAudio) with bidirectional phone microphone support and Drop-Over-Delay latency control. macOS sender support planned.",
+        "description": "Free, open-source AudioRelay alternative for Windows 10/11 (WASAPI) and Ubuntu/Debian Linux (PipeWire/PulseAudio). Stream PC audio to Android 8.0+ over Wi-Fi or Tailscale with sub-25 ms Drop-Over-Delay sync and bidirectional wireless phone microphone support.",
         "operatingSystem": "Windows 10/11 (x64), Linux (Ubuntu, Debian), Android 8.0+",
         "applicationCategory": "MultimediaApplication",
         "softwareVersion": "1.4.0",
@@ -50,34 +50,34 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Does Driftless work on Windows 10/11 and macOS?",
+            "name": "Does Driftless work on Windows 10/11, Linux, and macOS?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes on Windows 10/11 (x64) via WASAPI loopback and a native WebView2 desktop app (Driftless-Setup-1.4.0-x64.exe), with optional VB-Audio Virtual Cable support for Phone Mic to Windows. macOS sender support is planned next."
+              "text": "Yes on Windows 10/11 (64-bit) and Linux (Ubuntu & Debian), streaming to Android 8.0+ phones. macOS support is planned next."
             }
           },
           {
             "@type": "Question",
-            "name": "Which firewall ports do I need to open on Windows or Linux?",
+            "name": "What if my phone cannot find my computer?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Allow inbound UDP port 48500 (audio stream and reverse telemetry) and optionally UDP port 48501 (LAN auto-discovery). On Windows use netsh advfirewall; on Ubuntu/Debian use sudo ufw allow 48500/udp and 48501/udp."
+              "text": "Make sure both devices are on the same Wi-Fi network and allow Driftless (UDP ports 48500 and 48501) through Windows Firewall or Linux UFW. You can also scan the QR code inside the PC app."
             }
           },
           {
             "@type": "Question",
-            "name": "Does Driftless work with both PipeWire and PulseAudio?",
+            "name": "How do I use my phone as a microphone on Windows?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. driftless-pc uses libpulse-simple and pactl, working natively on both modern PipeWire (pipewire-pulse) and PulseAudio systems."
+              "text": "Install the free VB-Audio Virtual Cable driver. Driftless detects it automatically so you can pick CABLE Output as your mic in Discord, Zoom, Meet, or OBS while keeping your earbuds in rich stereo."
             }
           },
           {
             "@type": "Question",
-            "name": "Why does audio briefly drop instead of lagging behind on bad Wi-Fi?",
+            "name": "Why does it stay in sync even on weak Wi-Fi?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "That is intentional (Drop-Over-Delay). Whenever jitter pushes the Android ring buffer past target_buffer_ms + 10 ms, Driftless discards aged frames and applies Opus PLC so audio stays synchronized."
+              "text": "Instead of pausing and falling seconds behind like normal audio streamers, Driftless trims tiny late moments immediately so videos, movies, and games stay locked in sync."
             }
           }
         ]
@@ -89,21 +89,18 @@
   <style>
     :root {
       --bg: #07060D;
-      --glass: rgba(255,255,255,0.048);
-      --glass-hi: rgba(255,255,255,0.085);
+      --card: rgba(255,255,255,0.052);
+      --card-inner: rgba(11,9,20,0.68);
+      --rim: rgba(255,255,255,0.11);
       --periwinkle: #C4BCFF;
-      --periwinkle-soft: #E0DBFF;
-      --violet: #8B7BFF;
+      --periwinkle-soft: #E2DCFF;
       --emerald: #34D399;
       --cyan: #38BDF8;
       --amber: #FBBF24;
       --rose: #FB7185;
       --text: #F6F4FF;
       --text-2: rgba(226,221,250,0.80);
-      --muted: rgba(169,161,204,0.66);
-      --accent: #34D399;
-      --glow: rgba(52,211,153,0.34);
-      --glow-2: rgba(196,188,255,0.28);
+      --muted: rgba(169,161,204,0.68);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -111,30 +108,34 @@
     body {
       margin: 0; background: var(--bg); color: var(--text);
       font-family: "Segoe UI Variable Display", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Inter, sans-serif;
-      overflow-x: hidden; line-height: 1.5; -webkit-font-smoothing: antialiased;
+      overflow-x: hidden; line-height: 1.55; -webkit-font-smoothing: antialiased;
     }
     ::selection { background: var(--periwinkle); color: #120E24; }
-    button, a { font: inherit; color: inherit; text-decoration: none; cursor: pointer; background: none; border: 0; }
-    code { font-family: "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    a, button { font: inherit; color: inherit; text-decoration: none; cursor: pointer; background: none; border: 0; }
+    code { font-family: "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
     .mono { font-family: "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
     .tnum { font-variant-numeric: tabular-nums; }
     .wrap { width: min(1160px, 100% - 36px); margin: 0 auto; }
 
-    /* Atmospheric Cosmos */
-    .cosmos { position: fixed; inset: 0; z-index: -2; background: radial-gradient(ellipse 80% 52% at 50% 16%, #1B1633 0%, #090711 58%, #06050A 100%); }
-    .orb { position: fixed; border-radius: 50%; filter: blur(110px); opacity: 0.58; pointer-events: none; z-index: -1; transition: background 0.8s ease; }
-    .o1 { width: 640px; height: 640px; top: -190px; right: 6%; background: radial-gradient(circle, var(--glow-2), transparent 68%); }
-    .o2 { width: 560px; height: 560px; top: 260px; left: -110px; background: radial-gradient(circle, var(--glow), transparent 68%); }
+    /* Soft Cosmic Backdrop */
+    .cosmos {
+      position: fixed; inset: 0; z-index: -2;
+      background: radial-gradient(ellipse 80% 50% at 50% 12%, #1C1735 0%, #090711 58%, #06050A 100%);
+    }
+    .orb { position: fixed; border-radius: 50%; filter: blur(115px); opacity: 0.55; pointer-events: none; z-index: -1; }
+    .o1 { width: 650px; height: 650px; top: -200px; right: 4%; background: radial-gradient(circle, rgba(196,188,255,0.28), transparent 68%); }
+    .o2 { width: 560px; height: 560px; top: 280px; left: -120px; background: radial-gradient(circle, rgba(52,211,153,0.24), transparent 68%); }
+    .o3 { width: 480px; height: 480px; bottom: -140px; right: 20%; background: radial-gradient(circle, rgba(56,189,248,0.16), transparent 70%); }
     .grain {
-      position: fixed; inset: 0; z-index: -1; opacity: 0.04; pointer-events: none;
+      position: fixed; inset: 0; z-index: -1; opacity: 0.038; pointer-events: none;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* Floating Glass Pill Nav */
+    /* Floating Glass Nav */
     .nav-shell { position: sticky; top: 14px; z-index: 40; padding: 14px 18px 0; }
     .nav {
-      width: min(1140px, 100%); margin: 0 auto; padding: 10px 18px; border-radius: 999px;
-      background: rgba(19,16,32,0.58); backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px);
+      width: min(1140px, 100%); margin: 0 auto; padding: 9px 16px; border-radius: 999px;
+      background: rgba(18,15,31,0.62); backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px);
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 18px 50px rgba(0,0,0,0.45);
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
@@ -142,210 +143,266 @@
     .brand-gem {
       width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center;
       background: linear-gradient(145deg, rgba(196,188,255,0.22), rgba(52,211,153,0.12));
-      box-shadow: inset 0 1px 1px rgba(255,255,255,0.3); overflow: hidden;
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.3);
     }
     .nav-links { display: flex; gap: 22px; font-size: 13px; color: var(--text-2); }
     .nav-links a:hover { color: #fff; }
     .nav-right { display: flex; align-items: center; gap: 8px; }
-    .nav-ghost {
-      padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
-      background: rgba(255,255,255,0.06); color: var(--text-2);
-    }
+    .nav-ghost { padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; background: rgba(255,255,255,0.06); color: var(--text-2); }
     .nav-ghost:hover { background: rgba(255,255,255,0.12); color: #fff; }
     .nav-cta {
       padding: 8px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
       background: linear-gradient(135deg, #DDD7FF, #A498FF); color: #120E24;
-      box-shadow: 0 8px 22px rgba(164,152,255,0.35), inset 0 1px 0 rgba(255,255,255,0.7);
+      box-shadow: 0 8px 22px rgba(164,152,255,0.32), inset 0 1px 0 rgba(255,255,255,0.72);
     }
 
     /* HERO */
-    .hero { padding: 48px 0 64px; display: grid; grid-template-columns: 1.08fr 1fr; gap: 38px; align-items: center; }
+    .hero { padding: 48px 0 58px; display: grid; grid-template-columns: 1.1fr 0.95fr; gap: 36px; align-items: center; }
     .eyebrow {
       display: inline-flex; align-items: center; gap: 9px; padding: 6px 14px; border-radius: 999px;
-      background: rgba(255,255,255,0.06); box-shadow: inset 0 1px 0 rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.06); box-shadow: inset 0 1px 0 rgba(255,255,255,0.14);
       font-size: 12px; font-weight: 600; color: var(--text-2);
     }
-    .led { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); transition: background 0.35s, box-shadow 0.35s; }
+    .dot-live { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 12px var(--emerald); }
     h1 {
-      margin: 20px 0 0; font-size: clamp(2.55rem, 4.9vw, 4.05rem); line-height: 1.04;
-      font-weight: 800; letter-spacing: -0.04em;
+      margin: 20px 0 0; font-size: clamp(2.5rem, 4.7vw, 3.85rem); line-height: 1.05;
+      font-weight: 800; letter-spacing: -0.038em;
     }
     .grad {
       display: block;
-      background: linear-gradient(100deg, #EDE9FF 0%, #BEB5FF 42%, #34D399 100%);
+      background: linear-gradient(100deg, #F0ECFF 0%, #C4BCFF 44%, #34D399 100%);
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
-    .hero-p { margin: 18px 0 0; font-size: 16.5px; line-height: 1.6; color: var(--text-2); max-width: 54ch; }
+    .hero-p { margin: 18px 0 0; font-size: 16.5px; line-height: 1.62; color: var(--text-2); max-width: 52ch; }
 
     .hero-ctas { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .cta-primary {
-      display: inline-flex; align-items: center; gap: 9px; padding: 13px 22px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px;
       font-size: 13.5px; font-weight: 700;
-      background: linear-gradient(135deg, #DDD7FF, #9B8EFF); color: #120E24;
-      box-shadow: 0 14px 36px rgba(155,142,255,0.36), inset 0 1px 0 rgba(255,255,255,0.75);
+      background: linear-gradient(135deg, #E2DCFF, #9B8EFF); color: #120E24;
+      box-shadow: 0 14px 36px rgba(155,142,255,0.34), inset 0 1px 0 rgba(255,255,255,0.75);
       transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1);
     }
     .cta-primary:hover { transform: translateY(-2px); }
     .cta-glass {
-      display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px;
-      font-size: 13.5px; font-weight: 600; background: rgba(255,255,255,0.065);
-      backdrop-filter: blur(18px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.18);
+      display: inline-flex; align-items: center; gap: 7px; padding: 12px 18px; border-radius: 999px;
+      font-size: 13.5px; font-weight: 600; background: rgba(255,255,255,0.068);
+      backdrop-filter: blur(18px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.16);
       transition: background 0.2s, transform 0.2s;
     }
     .cta-glass:hover { background: rgba(255,255,255,0.12); transform: translateY(-1px); }
-    .trust-row {
-      margin-top: 16px; font-size: 12px; color: var(--muted);
-      display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
-    }
+    .cta-ver { opacity: 0.65; font-size: 11.5px; font-weight: 600; }
+    .trust-row { margin-top: 16px; font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 16px; }
 
-    /* Interactive Floating Mascot Stage */
-    .mascot-stage {
-      position: relative; min-height: 460px; display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-    }
+    /* Clean Floating Mascot Stage (no debug state pills!) */
+    .mascot-stage { position: relative; min-height: 410px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .halo {
-      position: absolute; width: 410px; height: 410px; border-radius: 50%;
-      background: radial-gradient(circle, var(--glow) 0%, var(--glow-2) 34%, transparent 68%);
-      filter: blur(42px); pointer-events: none; transition: background 0.6s ease;
+      position: absolute; width: 390px; height: 390px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(52,211,153,0.30) 0%, rgba(196,188,255,0.24) 36%, transparent 68%);
+      filter: blur(44px); pointer-events: none;
     }
     .ring {
-      position: absolute; width: 315px; height: 315px; border-radius: 50%;
+      position: absolute; width: 310px; height: 310px; border-radius: 50%;
       border: 1px solid rgba(255,255,255,0.08);
-      box-shadow: 0 0 60px var(--glow); pointer-events: none; transition: box-shadow 0.5s ease;
+      box-shadow: 0 0 60px rgba(52,211,153,0.18); pointer-events: none;
     }
-    .ring.r2 { width: 415px; height: 415px; border-style: dashed; border-color: rgba(255,255,255,0.06); animation: spin 46s linear infinite; }
+    .ring.r2 { width: 404px; height: 404px; border-style: dashed; border-color: rgba(255,255,255,0.06); animation: spin 46s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
+    .fx-layer { position: absolute; inset: 0; pointer-events: none; z-index: 6; overflow: hidden; }
+    .fx-note {
+      position: absolute; font-size: 19px; font-weight: 700;
+      animation: noteRise 2.4s ease-out forwards;
+    }
+    @keyframes noteRise {
+      0% { opacity: 0; transform: translate(0, 12px) scale(0.7); }
+      20% { opacity: 0.9; transform: translate(var(--dx1, 6px), -12px) scale(1); }
+      100% { opacity: 0; transform: translate(var(--dx2, 24px), -110px) scale(0.8); }
+    }
+
     .fchip {
-      position: absolute; padding: 9px 14px; border-radius: 18px;
-      background: linear-gradient(155deg, rgba(255,255,255,0.1), rgba(20,17,34,0.52));
+      position: absolute; padding: 10px 14px; border-radius: 18px;
+      background: linear-gradient(155deg, rgba(255,255,255,0.10), rgba(18,15,31,0.56));
       backdrop-filter: blur(22px);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 18px 44px rgba(0,0,0,0.45);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 18px 44px rgba(0,0,0,0.44);
       display: flex; align-items: center; gap: 9px; z-index: 5; font-size: 12px;
     }
-    .fc1 { top: 22px; left: 4px; animation: bobA 6s ease-in-out infinite; }
-    .fc2 { top: 52px; right: 0; animation: bobB 6.8s ease-in-out infinite; }
-    .fc3 { bottom: 96px; left: 0; animation: bobB 7s ease-in-out infinite; }
-    .fc4 { bottom: 90px; right: 6px; animation: bobA 6.4s ease-in-out infinite; }
+    .fchip strong { display: block; font-size: 12.5px; line-height: 1.2; }
+    .fchip span.sub { display: block; font-size: 10.5px; color: var(--muted); }
+    .fc1 { top: 24px; left: 0; animation: bobA 6s ease-in-out infinite; }
+    .fc2 { top: 56px; right: 0; animation: bobB 6.8s ease-in-out infinite; }
+    .fc3 { bottom: 54px; left: 4px; animation: bobB 7s ease-in-out infinite; }
+    .fc4 { bottom: 48px; right: 6px; animation: bobA 6.4s ease-in-out infinite; }
     @keyframes bobA { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);} }
     @keyframes bobB { 0%,100%{transform:translateY(0);} 50%{transform:translateY(8px);} }
 
     .monkey-box { position: relative; z-index: 4; cursor: pointer; width: 340px; height: 300px; display: grid; place-items: center; }
     .monkey-svg { width: 330px; height: 290px; overflow: visible; filter: drop-shadow(0 28px 36px rgba(0,0,0,0.55)); }
     .m-float { transform-origin: 170px 180px; animation: lev 4.4s ease-in-out infinite; }
-    .m-head { transform-origin: 170px 162px; }
-    .m-tail { transform-origin: 215px 225px; }
-    .mascot-stage[data-mood="vibing"] .m-head { animation: headGroove 0.58s ease-in-out infinite; }
-    .mascot-stage[data-mood="vibing"] .m-tail { animation: tailSway 0.8s ease-in-out infinite; }
-    .mascot-stage[data-mood="waiting"] .m-head { animation: look 3.6s ease-in-out infinite; }
-    .mascot-stage[data-mood="poor"] .monkey-svg { animation: shake 0.16s linear infinite; }
-    .mascot-stage[data-mood="congestion"] .m-head { animation: headGroove 0.4s ease-in-out infinite; }
-    .eyes-happy,.eyes-dizzy,.mouth-joy,.mouth-wavy { opacity: 0; transition: opacity 0.2s; }
-    .eyes-open,.mouth-calm { opacity: 1; transition: opacity 0.2s; }
-    .mascot-stage[data-mood="vibing"] .eyes-open,.mascot-stage[data-mood="vibing"] .mouth-calm { opacity: 0; }
-    .mascot-stage[data-mood="vibing"] .eyes-happy,.mascot-stage[data-mood="vibing"] .mouth-joy { opacity: 1; }
-    .mascot-stage[data-mood="poor"] .eyes-open,.mascot-stage[data-mood="poor"] .mouth-calm { opacity: 0; }
-    .mascot-stage[data-mood="poor"] .eyes-dizzy,.mascot-stage[data-mood="poor"] .mouth-wavy { opacity: 1; }
-    .mascot-stage[data-mood="poor"] .d-l { transform-origin: 142px 146px; animation: spin 1.1s linear infinite; }
-    .mascot-stage[data-mood="poor"] .d-r { transform-origin: 198px 146px; animation: spin 1.1s linear infinite reverse; }
+    .m-head { transform-origin: 170px 162px; animation: headGroove 0.62s ease-in-out infinite; }
+    .m-tail { transform-origin: 215px 225px; animation: tailSway 0.85s ease-in-out infinite; }
     .monkey-box.boop .monkey-svg { animation: boop 0.52s cubic-bezier(0.34,1.56,0.64,1) !important; }
     @keyframes lev { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
     @keyframes headGroove { 0%,100%{transform:translateY(0) rotate(-3deg);} 50%{transform:translateY(-8px) rotate(3deg);} }
-    @keyframes look { 0%,100%{transform:rotate(-7deg);} 50%{transform:rotate(7deg);} }
     @keyframes tailSway { 0%,100%{transform:rotate(-8deg);} 50%{transform:rotate(14deg);} }
-    @keyframes shake { 0%,100%{transform:translate(0,0);} 25%{transform:translate(-2px,1px);} 50%{transform:translate(2px,-1px);} }
     @keyframes boop { 0%{transform:scale(1) translateY(0);} 30%{transform:scale(1.07,0.92) translateY(6px);} 60%{transform:scale(0.95,1.06) translateY(-18px);} 100%{transform:scale(1) translateY(0);} }
 
-    .stream-bar { width: 295px; display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); }
-    #ribbon { flex: 1; height: 18px; display: block; }
-    .mood-dock {
-      position: relative; z-index: 6; margin-top: 8px; padding: 6px; border-radius: 999px;
-      background: rgba(18,15,31,0.62); backdrop-filter: blur(22px);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 16px 38px rgba(0,0,0,0.42);
-      display: flex; gap: 5px; flex-wrap: wrap; justify-content: center;
-    }
-    .mpill { padding: 6px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 600; color: var(--text-2); }
-    .mpill.active { background: color-mix(in srgb, var(--accent) 24%, transparent); color: var(--accent); }
-
-    /* Sections & Frosted Bento */
+    /* Sections */
     .section { padding: 54px 0; }
-    .sec-head { text-align: center; max-width: 62ch; margin: 0 auto 30px; }
+    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 26px; }
     .sec-eye { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--periwinkle); }
-    h2 { margin: 8px 0 0; font-size: clamp(1.85rem, 3.2vw, 2.5rem); font-weight: 800; letter-spacing: -0.03em; }
-    .sec-sub { margin: 10px 0 0; color: var(--text-2); font-size: 15px; }
+    h2 { margin: 8px 0 0; font-size: clamp(1.75rem, 3vw, 2.35rem); font-weight: 800; letter-spacing: -0.03em; }
+    .sec-sub { margin: 8px 0 0; color: var(--text-2); font-size: 15px; max-width: 58ch; }
 
-    .bento-4 { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
-    .bento-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
-    .bento-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; }
-
+    /* Glass Bento Cards */
     .bcard {
-      border-radius: 26px; padding: 22px; display: flex; flex-direction: column; gap: 10px;
-      background: linear-gradient(155deg, rgba(255,255,255,0.072), rgba(18,15,31,0.46));
+      border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 12px;
+      background: linear-gradient(155deg, rgba(255,255,255,0.068), rgba(18,15,31,0.48));
       backdrop-filter: blur(22px);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 22px 54px rgba(0,0,0,0.34);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.13), 0 22px 54px rgba(0,0,0,0.34);
       transition: transform 0.25s cubic-bezier(0.22,1,0.36,1), box-shadow 0.25s;
     }
-    .bcard:hover { transform: translateY(-4px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 28px 66px rgba(0,0,0,0.44); }
+    .bcard:hover { transform: translateY(-3px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 28px 66px rgba(0,0,0,0.44); }
     .bcard.soon { opacity: 0.72; }
-    .bicon {
-      width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; font-size: 20px;
-      background: rgba(255,255,255,0.07); box-shadow: inset 0 1px 0 rgba(255,255,255,0.18);
+    .pill-tag {
+      align-self: flex-start; padding: 4px 11px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.01em;
+      background: rgba(52,211,153,0.13); color: var(--emerald);
     }
-    .btitle { font-size: 16px; font-weight: 700; }
-    .bdesc { font-size: 13px; color: var(--text-2); line-height: 1.55; flex: 1; }
-    .bbadge { align-self: flex-start; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: rgba(52,211,153,0.14); color: var(--emerald); }
-    .bbadge.blue { background: rgba(56,189,248,0.14); color: var(--cyan); }
-    .bbadge.muted { background: rgba(255,255,255,0.08); color: var(--text-2); }
+    .pill-tag.peri { background: rgba(196,188,255,0.14); color: var(--periwinkle); }
+    .pill-tag.blue { background: rgba(56,189,248,0.14); color: var(--cyan); }
+    .pill-tag.amber { background: rgba(251,191,36,0.14); color: var(--amber); }
+    .pill-tag.muted { background: rgba(255,255,255,0.08); color: var(--text-2); }
 
-    .uc-img { width: 100%; border-radius: 16px; background: #0E0D15; border: 1px solid rgba(255,255,255,0.06); display: block; }
+    .btitle { font-size: 18px; font-weight: 750; letter-spacing: -0.015em; margin: 0; }
+    .bdesc { font-size: 13.5px; color: var(--text-2); line-height: 1.58; margin: 0; }
 
-    /* Quick Start */
-    .tabs { display: flex; flex-wrap: wrap; gap: 5px; background: rgba(10,8,18,0.55); padding: 4px; border-radius: 999px; }
-    .tab { padding: 6px 13px; border-radius: 999px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
-    .tab.active { background: rgba(255,255,255,0.15); color: #fff; }
-    .cmd-box {
-      background: rgba(7,6,13,0.65); border-radius: 16px; padding: 14px 16px;
-      font-size: 12px; line-height: 1.75; color: #DDD7FF; overflow-x: auto; white-space: pre-wrap; word-break: break-all;
+    /* Visual Architecture Bento (Restored from previous site!) */
+    .arch-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
+    .arch-grid.flip { grid-template-columns: 1fr 1.35fr; margin-top: 16px; }
+    .viz-well {
+      margin-top: auto; border-radius: 16px; padding: 18px;
+      background: var(--card-inner);
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+      display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 120px;
+      overflow: hidden;
     }
-    .copy-btn {
-      padding: 6px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    .viz-node {
+      padding: 10px 14px; border-radius: 14px; font-size: 12px; font-weight: 700; text-align: center;
+      background: rgba(255,255,255,0.055); border: 1px solid rgba(255,255,255,0.12);
+      white-space: nowrap;
+    }
+    .viz-node.green { border-color: rgba(52,211,153,0.45); background: rgba(52,211,153,0.08); color: #A7F3D0; }
+    .viz-node.peri { border-color: rgba(196,188,255,0.45); background: rgba(196,188,255,0.09); color: var(--periwinkle-soft); }
+    .viz-node.blue { border-color: rgba(56,189,248,0.45); background: rgba(56,189,248,0.09); color: #BAE6FD; }
+    .viz-dash { flex: 1; max-width: 56px; height: 2px; background: repeating-linear-gradient(90deg, rgba(196,188,255,0.5) 0 6px, transparent 6px 12px); }
+    .viz-bars { display: flex; align-items: flex-end; gap: 5px; height: 34px; margin: 6px auto 0; justify-content: center; }
+    .viz-bars span { width: 5px; border-radius: 99px; background: var(--emerald); animation: eq 1.1s ease-in-out infinite; }
+    .viz-bars span:nth-child(2) { background: var(--periwinkle); animation-delay: 0.2s; }
+    .viz-bars span:nth-child(3) { background: var(--cyan); animation-delay: 0.4s; }
+    .viz-bars span:nth-child(4) { animation-delay: 0.15s; }
+    .viz-bars span:nth-child(5) { background: var(--periwinkle); animation-delay: 0.35s; }
+    @keyframes eq { 0%,100%{height:10px;} 50%{height:30px;} }
+
+    .frame-row { display: flex; align-items: center; gap: 8px; }
+    .frame-blk { width: 34px; height: 30px; border-radius: 9px; background: var(--emerald); opacity: 0.9; }
+    .frame-blk.p { background: var(--periwinkle); }
+    .frame-blk.b { background: var(--cyan); }
+    .frame-cap { height: 50px; border-left: 2px dashed rgba(251,113,133,0.85); margin: 0 6px; position: relative; }
+    .frame-late { width: 22px; height: 24px; border-radius: 7px; background: rgba(251,113,133,0.22); border: 1.5px dashed var(--rose); font-size: 9px; display: grid; place-items: center; color: #FECDD3; }
+
+    .tunnel-pill {
+      width: 100%; max-width: 240px; height: 48px; border-radius: 999px;
+      border: 1.5px dashed rgba(56,189,248,0.45); background: rgba(56,189,248,0.06);
+      position: relative; overflow: hidden; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px;
+    }
+    .tunnel-dot {
+      position: absolute; left: 8px; padding: 5px 11px; border-radius: 999px;
+      background: linear-gradient(135deg, #38BDF8, #34D399); color: #061820; font-size: 11px; font-weight: 800;
+      animation: glide 2.6s ease-in-out infinite;
+    }
+    @keyframes glide { 0%{left:8px;} 50%{left:calc(100% - 92px);} 100%{left:8px;} }
+
+    .mini-qr {
+      width: 68px; height: 68px; border-radius: 12px; padding: 6px;
+      background: #fff; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.4);
+    }
+    .mini-qr i { border-radius: 2px; background: #18142B; }
+    .mini-qr i.o { background: var(--emerald); }
+    .mini-qr i.w { background: transparent; }
+
+    /* Grids */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
+    .uc-img { width: 100%; border-radius: 14px; background: #0E0D15; border: 1px solid rgba(255,255,255,0.06); display: block; }
+
+    /* Quick Start (Restored 3-step + clean dark command card!) */
+    .qs-grid { display: grid; grid-template-columns: 0.92fr 1.25fr; gap: 18px; align-items: stretch; }
+    .steps-col { display: flex; flex-direction: column; gap: 12px; }
+    .step-card {
+      display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; border-radius: 20px;
+      background: rgba(255,255,255,0.045); box-shadow: inset 0 1px 0 rgba(255,255,255,0.10);
+    }
+    .step-card.hi { background: rgba(196,188,255,0.08); box-shadow: inset 0 0 0 1px rgba(196,188,255,0.28); }
+    .step-num {
+      width: 34px; height: 34px; border-radius: 11px; flex-shrink: 0;
+      display: grid; place-items: center; font-weight: 800; font-size: 13px;
+      background: rgba(255,255,255,0.08); color: var(--periwinkle);
+    }
+    .step-card.hi .step-num { background: var(--periwinkle); color: #120E24; }
+
+    .cmd-tabs { display: flex; flex-wrap: wrap; gap: 5px; background: rgba(10,8,18,0.58); padding: 4px; border-radius: 999px; }
+    .ctab { padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--muted); }
+    .ctab.active { background: rgba(255,255,255,0.15); color: #fff; }
+    .cmd-list { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+    .cmd-line {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 14px; border-radius: 14px; background: rgba(7,6,13,0.72);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.07);
+    }
+    .cmd-code {
+      font-size: 12px; color: #E2DCFF; white-space: pre-wrap; word-break: break-word; line-height: 1.5; flex: 1;
+    }
+    .btn-copy {
+      padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 700; flex-shrink: 0;
       background: rgba(196,188,255,0.14); color: var(--periwinkle-soft);
     }
-    .copy-btn:hover { background: rgba(196,188,255,0.24); }
+    .btn-copy:hover { background: rgba(196,188,255,0.26); }
 
-    /* Comparison Table */
+    /* Table & FAQ */
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px; }
-    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.06); }
-    th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-    .col-win { color: var(--periwinkle-soft); background: rgba(196,188,255,0.05); font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 620px; }
+    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); }
+    .col-d { color: var(--periwinkle-soft); background: rgba(196,188,255,0.05); font-weight: 600; }
+    .ok { color: var(--emerald); }
+    .bad { color: var(--rose); }
 
-    /* FAQ */
     .faq-list { display: flex; flex-direction: column; gap: 10px; max-width: 820px; margin: 0 auto; }
     details.faq {
       border-radius: 18px; padding: 16px 20px;
-      background: linear-gradient(155deg, rgba(255,255,255,0.065), rgba(18,15,31,0.46));
+      background: linear-gradient(155deg, rgba(255,255,255,0.06), rgba(18,15,31,0.46));
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.11);
     }
     details.faq summary { cursor: pointer; font-weight: 700; font-size: 14.5px; list-style: none; }
-    details.faq p { margin: 10px 0 0; font-size: 13.5px; color: var(--text-2); line-height: 1.6; }
+    details.faq p { margin: 10px 0 0; font-size: 13.5px; color: var(--text-2); line-height: 1.62; }
 
-    footer { text-align: center; padding: 44px 0 60px; color: var(--muted); font-size: 12.5px; }
+    footer { text-align: center; padding: 48px 0 60px; color: var(--muted); font-size: 12.5px; }
     footer a:hover { color: var(--periwinkle); }
 
     @media (max-width: 960px) {
-      .hero, .bento-2, .bento-3 { grid-template-columns: 1fr; }
-      .bento-4 { grid-template-columns: repeat(2, 1fr); }
+      .hero, .arch-grid, .arch-grid.flip, .qs-grid, .grid-3 { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
       .nav-links, .fchip { display: none; }
     }
-    @media (max-width: 560px) { .bento-4 { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .grid-4 { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-  <div class="cosmos"></div><div class="orb o1"></div><div class="orb o2"></div><div class="grain"></div>
+  <div class="cosmos"></div><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grain"></div>
 
-  <!-- Floating Nav -->
+  <!-- Floating Glass Nav -->
   <div class="nav-shell">
     <nav class="nav" aria-label="Primary Navigation">
       <a class="brand" href="#">
@@ -358,9 +415,9 @@
         <span>Driftless <span style="color:var(--muted);font-weight:500;font-size:12px;" data-version-label>v1.4.0</span></span>
       </a>
       <div class="nav-links">
-        <a href="#platforms">Platforms</a>
-        <a href="#use-cases">Use Cases</a>
-        <a href="#install">Quick Start</a>
+        <a href="#why">Features</a>
+        <a href="#setups">Use Cases</a>
+        <a href="#install">Setup</a>
         <a href="#compare">Compare</a>
         <a href="#faq">FAQ</a>
       </div>
@@ -375,35 +432,37 @@
     <!-- HERO -->
     <section class="hero">
       <div>
-        <div class="eyebrow"><span class="led"></span><span>Open-Source AudioRelay Alternative · Windows &amp; Linux</span></div>
-        <h1>PC Audio on Android.<span class="grad">Sub-25 ms. Zero Drift.</span></h1>
+        <div class="eyebrow"><span class="dot-live"></span><span>Free &amp; Open-Source · Windows, Linux &amp; Android</span></div>
+        <h1>Use your phone as wireless headphones <span class="grad">for your PC.</span></h1>
         <p class="hero-p">
-          Stream <strong>Windows 10/11 (WASAPI)</strong> and <strong>Ubuntu/Debian (PipeWire)</strong> straight to your phone over Wi-Fi or Tailscale with Drop-Over-Delay precision — plus a wireless phone mic that keeps Bluetooth headphones in <strong>A2DP stereo</strong>.
+          Stream audio from your <strong>Windows</strong> or <strong>Linux</strong> computer straight to your Android phone over Wi-Fi with almost no delay—and use your phone as a clear wireless mic on calls, without losing stereo sound.
         </p>
 
-        <div class="hero-ctas" id="heroCtas">
-          <a id="cta-win" class="cta-primary" href="https://github.com/avik-goon/driftless/releases/download/v1.4.0/Driftless-Setup-1.4.0-x64.exe" target="_blank" rel="noopener">↓ Windows .exe <span style="opacity:.7;font-size:12px;" data-version-label>v1.4.0</span></a>
+        <div class="hero-ctas">
+          <a id="cta-win" class="cta-primary" href="https://github.com/avik-goon/driftless/releases/download/v1.4.0/Driftless-Setup-1.4.0-x64.exe" target="_blank" rel="noopener">↓ Download for Windows <span class="cta-ver" data-version-label>v1.4.0</span></a>
           <a id="cta-deb" class="cta-glass" href="https://github.com/avik-goon/driftless/releases/download/v1.4.0/driftless-pc_1.4.0_amd64.deb" target="_blank" rel="noopener">Linux .deb</a>
-          <a id="cta-apk" class="cta-glass" href="https://github.com/avik-goon/driftless/releases/download/v1.4.0/driftless-android-1.4.0.apk" target="_blank" rel="noopener">Android .apk</a>
+          <a id="cta-apk" class="cta-glass" href="https://github.com/avik-goon/driftless/releases/download/v1.4.0/driftless-android-1.3.0.apk" target="_blank" rel="noopener">Android .apk <span class="cta-ver">v1.3.0</span></a>
         </div>
         <div class="trust-row">
-          <span>● C++20 + Opus 48 kHz</span>
-          <span>● Zero Cloud &amp; Telemetry</span>
-          <span>● MIT License</span>
-          <span style="color:var(--periwinkle);">◦ macOS Coming Soon</span>
+          <span>● Free forever (MIT)</span>
+          <span>● No account or cloud</span>
+          <span>● Works on Wi-Fi &amp; Tailscale</span>
+          <span style="color:var(--periwinkle);">◦ macOS coming soon</span>
         </div>
       </div>
 
-      <!-- INTERACTIVE 3D-SHADED MASCOT HERO -->
-      <div class="mascot-stage" id="mStage" data-mood="vibing">
+      <!-- CLEAN FLOATING MASCOT HERO (no engineering buttons!) -->
+      <div class="mascot-stage" id="mStage">
         <div class="halo"></div><div class="ring"></div><div class="ring r2"></div>
-        <div class="fchip fc1"><span>⚡</span><div><div style="color:var(--muted);font-size:10px;">Latency</div><div class="tnum" style="font-weight:700;" id="cRtt">11.2 ms</div></div></div>
-        <div class="fchip fc2"><span>🎧</span><div><div style="color:var(--muted);font-size:10px;">Opus</div><div class="tnum" style="font-weight:700;" id="cBr">192 kbps</div></div></div>
-        <div class="fchip fc3"><span>🔒</span><div><div style="color:var(--muted);font-size:10px;">Tailscale</div><div style="font-weight:700;">MTU Safe</div></div></div>
-        <div class="fchip fc4"><span>🎙️</span><div><div style="color:var(--muted);font-size:10px;">A2DP + Mic</div><div style="font-weight:700;color:var(--emerald);">Stereo</div></div></div>
+        <div class="fx-layer" id="fxLayer"></div>
 
-        <div class="monkey-box" id="mBox" title="Click to boop the Driftless mascot!">
-          <svg class="monkey-svg" viewBox="0 0 340 300" role="img" aria-label="Interactive 3D-shaded Driftless monkey mascot wearing studio headphones">
+        <div class="fchip fc1"><span>⚡</span><div><strong>Feels wired</strong><span class="sub">Movies &amp; games in sync</span></div></div>
+        <div class="fchip fc2"><span>🎧</span><div><strong>Rich stereo</strong><span class="sub">Even during voice calls</span></div></div>
+        <div class="fchip fc3"><span>🏠</span><div><strong>Any room</strong><span class="sub">Home Wi-Fi or remote</span></div></div>
+        <div class="fchip fc4"><span>🔒</span><div><strong>100% private</strong><span class="sub">Direct device-to-device</span></div></div>
+
+        <div class="monkey-box" id="mBox" title="Tap me!">
+          <svg class="monkey-svg" viewBox="0 0 340 300" role="img" aria-label="Driftless monkey mascot happily listening to wireless stereo audio">
             <defs>
               <radialGradient id="furHead" cx="42%" cy="28%" r="68%"><stop offset="0%" stop-color="#C8875B"/><stop offset="46%" stop-color="#8A5230"/><stop offset="86%" stop-color="#4A2715"/><stop offset="100%" stop-color="#2E160B"/></radialGradient>
               <radialGradient id="furBody" cx="45%" cy="24%" r="72%"><stop offset="0%" stop-color="#A86B43"/><stop offset="55%" stop-color="#6B3C22"/><stop offset="100%" stop-color="#2C150A"/></radialGradient>
@@ -413,7 +472,6 @@
               <radialGradient id="skinSnout" cx="48%" cy="28%" r="70%"><stop offset="0%" stop-color="#FFF0DE"/><stop offset="58%" stop-color="#F1C7A2"/><stop offset="100%" stop-color="#CD936B"/></radialGradient>
               <radialGradient id="belly" cx="50%" cy="30%" r="68%"><stop offset="0%" stop-color="#F8DBBD"/><stop offset="70%" stop-color="#D5A076"/><stop offset="100%" stop-color="#9A6541"/></radialGradient>
               <radialGradient id="blush" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FB7185" stop-opacity="0.58"/><stop offset="100%" stop-color="#FB7185" stop-opacity="0"/></radialGradient>
-              <radialGradient id="iris" cx="40%" cy="34%" r="66%"><stop offset="0%" stop-color="#5B4B9A"/><stop offset="50%" stop-color="#1E1736"/><stop offset="100%" stop-color="#090710"/></radialGradient>
               <linearGradient id="metal" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#7E73BA"/><stop offset="30%" stop-color="#DBD6FF"/><stop offset="55%" stop-color="#B0A6FF"/><stop offset="80%" stop-color="#E7E3FF"/><stop offset="100%" stop-color="#6B60A8"/></linearGradient>
               <linearGradient id="cup" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#3F3862"/><stop offset="50%" stop-color="#221E36"/><stop offset="100%" stop-color="#0E0C18"/></linearGradient>
               <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
@@ -437,29 +495,20 @@
                 <ellipse cx="170" cy="171" rx="39" ry="26" fill="url(#skinSnout)"/>
                 <ellipse cx="127" cy="164" rx="15" ry="9" fill="url(#blush)"/>
                 <ellipse cx="213" cy="164" rx="15" ry="9" fill="url(#blush)"/>
-                <g class="eyes-open">
-                  <circle cx="142" cy="146" r="15" fill="#fff"/><circle cx="198" cy="146" r="15" fill="#fff"/>
-                  <g id="pL"><circle cx="142" cy="146" r="8.6" fill="url(#iris)"/><circle cx="142" cy="146" r="4.4" fill="#090711"/><circle cx="145.6" cy="142.2" r="3.1" fill="#fff"/></g>
-                  <g id="pR"><circle cx="198" cy="146" r="8.6" fill="url(#iris)"/><circle cx="198" cy="146" r="4.4" fill="#090711"/><circle cx="201.6" cy="142.2" r="3.1" fill="#fff"/></g>
-                </g>
-                <g class="eyes-happy"><path d="M128 149 Q142 132 156 149" fill="none" stroke="#2D180C" stroke-width="5.2" stroke-linecap="round"/><path d="M184 149 Q198 132 212 149" fill="none" stroke="#2D180C" stroke-width="5.2" stroke-linecap="round"/></g>
-                <g class="eyes-dizzy">
-                  <g class="d-l"><circle cx="142" cy="146" r="13.5" fill="#fff" stroke="#3B2011" stroke-width="2"/><path d="M142 146 m-8.5 0 a8.5 8.5 0 1 0 17 0 a5 5 0 1 0 -10 0" fill="none" stroke="#FB7185" stroke-width="2.8" stroke-linecap="round"/></g>
-                  <g class="d-r"><circle cx="198" cy="146" r="13.5" fill="#fff" stroke="#3B2011" stroke-width="2"/><path d="M198 146 m-8.5 0 a8.5 8.5 0 1 0 17 0 a5 5 0 1 0 -10 0" fill="none" stroke="#FB7185" stroke-width="2.8" stroke-linecap="round"/></g>
-                </g>
+                <path d="M128 149 Q142 132 156 149" fill="none" stroke="#2D180C" stroke-width="5.2" stroke-linecap="round"/>
+                <path d="M184 149 Q198 132 212 149" fill="none" stroke="#2D180C" stroke-width="5.2" stroke-linecap="round"/>
                 <path d="M161 159 Q170 155 179 159 Q177 167 170 167 Q163 167 161 159 Z" fill="#4A2715"/>
-                <path class="mouth-calm" d="M152 177 Q170 190 188 177" fill="none" stroke="#532B16" stroke-width="3.6" stroke-linecap="round"/>
-                <g class="mouth-joy"><path d="M149 174 Q170 202 191 174 Z" fill="#4B2112"/><path d="M157 186 Q170 195 183 186 Q176 181 170 184 Q164 181 157 186 Z" fill="#FB7185"/></g>
-                <path class="mouth-wavy" d="M151 182 Q158 174 164 182 T176 182 T189 182" fill="none" stroke="#532B16" stroke-width="3.6" stroke-linecap="round"/>
+                <path d="M149 174 Q170 202 191 174 Z" fill="#4B2112"/>
+                <path d="M157 186 Q170 195 183 186 Q176 181 170 184 Q164 181 157 186 Z" fill="#FB7185"/>
                 <path d="M84 145 C84 56,256 56,256 145" fill="none" stroke="#1E1A30" stroke-width="18" stroke-linecap="round"/>
                 <path d="M84 145 C84 56,256 56,256 145" fill="none" stroke="url(#metal)" stroke-width="9" stroke-linecap="round"/>
                 <path d="M126 68 Q170 54 214 68" fill="none" stroke="#fff" stroke-opacity="0.62" stroke-width="2.2" stroke-linecap="round"/>
                 <rect x="74" y="114" width="22" height="68" rx="11" fill="#1E1A2E"/>
                 <rect x="57" y="118" width="28" height="60" rx="14" fill="url(#cup)" stroke="rgba(220,215,255,0.45)" stroke-width="1.6"/>
-                <rect x="65" y="129" width="7" height="38" rx="3.5" id="ledL" fill="#34D399" filter="url(#glow)"/>
+                <rect x="65" y="129" width="7" height="38" rx="3.5" fill="#34D399" filter="url(#glow)"/>
                 <rect x="244" y="114" width="22" height="68" rx="11" fill="#1E1A2E"/>
                 <rect x="255" y="118" width="28" height="60" rx="14" fill="url(#cup)" stroke="rgba(220,215,255,0.45)" stroke-width="1.6"/>
-                <rect x="268" y="129" width="7" height="38" rx="3.5" id="ledR" fill="#34D399" filter="url(#glow)"/>
+                <rect x="268" y="129" width="7" height="38" rx="3.5" fill="#34D399" filter="url(#glow)"/>
                 <path d="M84 166 C106 196,130 194,152 190" fill="none" stroke="#9D95C9" stroke-width="2.6" stroke-linecap="round"/>
                 <rect x="145" y="182" width="18" height="13" rx="6.5" fill="url(#cup)" stroke="#34D399" stroke-width="1.6"/>
                 <circle cx="154" cy="188.5" r="2.6" fill="#34D399" filter="url(#glow)"/>
@@ -467,107 +516,200 @@
             </g>
           </svg>
         </div>
-
-        <div class="stream-bar"><span>WIN / LINUX</span><canvas id="ribbon" width="160" height="18"></canvas><span>ANDROID</span></div>
-        <div class="mood-dock" role="tablist" aria-label="Mascot network state">
-          <button type="button" class="mpill active" data-mood="vibing">🎧 Vibing</button>
-          <button type="button" class="mpill" data-mood="waiting">📡 Searching</button>
-          <button type="button" class="mpill" data-mood="congestion">🛡 FEC Guard</button>
-          <button type="button" class="mpill" data-mood="poor">⚡ Drop-Over-Delay</button>
-        </div>
       </div>
     </section>
 
-    <!-- PLATFORMS BENTO -->
+    <!-- RESTORED VISUAL BENTO: "Engineered to Feel Wired" (Plain English + Current App!) -->
+    <section id="why" class="section">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eye">Why People Love It</div>
+          <h2>Made to feel wired, without the cable</h2>
+          <p class="sec-sub">Everything works quietly in the background on Windows and Linux so you just press play and listen.</p>
+        </div>
+      </div>
+
+      <div class="arch-grid">
+        <article class="bcard">
+          <span class="pill-tag">No More Muffled Calls</span>
+          <h3 class="btitle">Keep clear stereo sound while using your phone mic</h3>
+          <p class="bdesc">On most computers, joining a call turns Bluetooth headphones flat and muffled. Driftless lets your phone's built-in mic handle your voice while your earbuds stay rich and crisp for music and games.</p>
+          <div class="viz-well">
+            <div class="viz-node green">📱 Phone Mic<div style="font-weight:500;font-size:10px;opacity:.75;">Natural · Clear · Far</div></div>
+            <div class="viz-dash"></div>
+            <div class="viz-node" style="border-color:rgba(52,211,153,0.4);">
+              <div style="font-size:11px;color:var(--emerald);">Voice Cleanup</div>
+              <div class="viz-bars"><span></span><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="viz-dash"></div>
+            <div class="viz-node peri">Discord / Zoom<div style="font-weight:500;font-size:10px;opacity:.75;">Ready on Win &amp; Linux</div></div>
+          </div>
+        </article>
+
+        <article class="bcard">
+          <span class="pill-tag amber">Always In Sync</span>
+          <h3 class="btitle">Never falls behind your video</h3>
+          <p class="bdesc">When Wi-Fi blinks, normal streamers pause and drift seconds out of sync. Driftless gently skips tiny late moments so speech, gaming, and movies stay locked right on beat.</p>
+          <div class="viz-well" style="flex-direction:column;gap:10px;">
+            <div class="frame-row">
+              <div class="frame-blk"></div>
+              <div class="frame-blk"></div>
+              <div class="frame-blk p"></div>
+              <div class="frame-blk b"></div>
+              <div class="frame-cap"></div>
+              <div class="frame-late">Skip</div>
+            </div>
+            <div style="font-size:11px;color:var(--muted);">Smooth live playback — no creeping delay</div>
+          </div>
+        </article>
+      </div>
+
+      <div class="arch-grid flip">
+        <article class="bcard">
+          <span class="pill-tag blue">Home or Away</span>
+          <h3 class="btitle">Works across the room—or across town</h3>
+          <p class="bdesc">Use it on your home Wi-Fi or connect securely from anywhere with Tailscale. Small, smart audio packets glide smoothly over any connection without breaking up.</p>
+          <div class="viz-well" style="flex-direction:column;gap:10px;">
+            <div class="tunnel-pill"><span class="tunnel-dot">Audio →</span></div>
+            <div style="font-size:11px;color:var(--muted);">Direct private link · No middleman servers</div>
+          </div>
+        </article>
+
+        <article class="bcard">
+          <span class="pill-tag peri">1-Tap Setup</span>
+          <h3 class="btitle">Scan once, listen immediately</h3>
+          <p class="bdesc">Open Driftless on Windows (floating app + tray) or Linux (system tray), scan the QR code with your phone, and your audio switches over automatically—no accounts required.</p>
+          <div class="viz-well">
+            <div class="viz-node peri" style="text-align:left;">
+              <div style="font-size:11px;color:var(--emerald);">● Connected</div>
+              <div style="font-size:11px;margin-top:4px;">Mute PC Speakers</div>
+              <div style="margin-top:6px;padding:4px 10px;border-radius:8px;background:var(--periwinkle);color:#120E24;font-size:10px;font-weight:800;">Show Pairing QR</div>
+            </div>
+            <div class="viz-dash"></div>
+            <div class="mini-qr" aria-hidden="true">
+              <i></i><i></i><i class="o"></i>
+              <i class="w"></i><i class="o"></i><i></i>
+              <i></i><i class="w"></i><i></i>
+            </div>
+            <div class="viz-dash"></div>
+            <div class="viz-node green">📱 Paired!<div style="font-weight:500;font-size:10px;opacity:.75;">No sign-up needed</div></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- RESTORED: "Three Everyday Problems, Solved" -->
+    <section id="setups" class="section">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eye">Built for Every Setup</div>
+          <h2>Three everyday problems, solved</h2>
+        </div>
+        <span style="font-size:12.5px;color:var(--muted);">No Google Play Services required</span>
+      </div>
+      <div class="grid-3">
+        <article class="bcard">
+          <img class="uc-img" src="assets/usecase-a2dp-mic.svg" alt="Wireless phone mic while keeping stereo headphones on Discord, Meet, and OBS" loading="lazy" />
+          <h3 class="btitle">Gaming, Meet &amp; OBS Voice</h3>
+          <p class="bdesc">Chat clearly on Discord or record clean voiceovers from your phone mic while keeping full stereo game and music sound.</p>
+        </article>
+        <article class="bcard">
+          <img class="uc-img" src="assets/usecase-drop-over-delay.svg" alt="Late-night movies and remote Tailscale audio synced cleanly" loading="lazy" />
+          <h3 class="btitle">Late-Night Movies &amp; Quiet Rooms</h3>
+          <p class="bdesc">Automatically silences your PC speakers while you listen on your phone—or turn on dual-listen to share with everyone.</p>
+        </article>
+        <article class="bcard">
+          <img class="uc-img" src="assets/usecase-rescue-dac.svg" alt="Turn a spare Android phone into a wireless DAC or hearing-aid bridge" loading="lazy" />
+          <h3 class="btitle">Spare-Phone DAC &amp; Hearing Aids</h3>
+          <p class="bdesc">Rescue a broken headphone jack or route PC audio through your Android phone's native hearing-aid support.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PLATFORMS -->
     <section id="platforms" class="section">
       <div class="sec-head">
-        <div class="sec-eye">Cross-Platform</div>
-        <h2>One Protocol. Every Desk.</h2>
-        <p class="sec-sub">Built on a single zero-allocation C++20 binary UDP protocol so Windows, Linux, and Android stay in lockstep.</p>
+        <div>
+          <div class="sec-eye">Every Device</div>
+          <h2>Available on Windows, Linux &amp; Android</h2>
+        </div>
       </div>
-      <div class="bento-4">
+      <div class="grid-4">
         <article class="bcard">
-          <div class="bicon">🪟</div>
-          <div class="btitle">Windows 10/11</div>
-          <div class="bdesc">WASAPI loopback with high-res 10 ms pacer, WebView2 floating mascot app, auto-mute, and VB-Cable phone mic.</div>
-          <span class="bbadge"><span data-version-label>v1.4.0</span> · .exe &amp; .zip</span>
+          <span class="pill-tag">v1.4.0 · Ready</span>
+          <h3 class="btitle">Windows 10/11</h3>
+          <p class="bdesc">Floating desktop app with speaker auto-mute, live device picker, and optional VB-Cable phone mic support.</p>
+          <a id="card-win" href="https://github.com/avik-goon/driftless/releases/download/v1.4.0/Driftless-Setup-1.4.0-x64.exe" class="nav-ghost" style="align-self:flex-start;">Download .exe</a>
         </article>
         <article class="bcard">
-          <div class="bicon">🐧</div>
-          <div class="btitle">Linux</div>
-          <div class="bdesc">Ubuntu &amp; Debian PipeWire/PulseAudio virtual sink, GTK3 tray companion, and native <code class="mono">Driftless_Phone_Mic</code>.</div>
-          <span class="bbadge blue"><span data-version-label>v1.4.0</span> · .deb</span>
+          <span class="pill-tag blue">v1.4.0 · Ready</span>
+          <h3 class="btitle">Ubuntu &amp; Debian</h3>
+          <p class="bdesc">Works out of the box with PipeWire &amp; PulseAudio, system tray icon, and built-in virtual phone microphone.</p>
+          <a id="card-deb" href="https://github.com/avik-goon/driftless/releases/download/v1.4.0/driftless-pc_1.4.0_amd64.deb" class="nav-ghost" style="align-self:flex-start;">Download .deb</a>
         </article>
         <article class="bcard">
-          <div class="bicon">🤖</div>
-          <div class="btitle">Android 8.0+</div>
-          <div class="bdesc">Google Oboe / AAudio real-time output, Opus PLC, 5-stage Vocal Boost DSP mic, offline QR pairing, zero Play Services.</div>
-          <span class="bbadge">API 26–35 · .apk</span>
+          <span class="pill-tag">v1.3.0 · Ready</span>
+          <h3 class="btitle">Android 8.0+</h3>
+          <p class="bdesc">Companion receiver app with offline QR scanner, background playback, and vocal-boost mic mode.</p>
+          <a id="card-apk" href="https://github.com/avik-goon/driftless/releases/download/v1.4.0/driftless-android-1.3.0.apk" class="nav-ghost" style="align-self:flex-start;">Download .apk</a>
         </article>
         <article class="bcard soon">
-          <div class="bicon">🍎</div>
-          <div class="btitle">macOS</div>
-          <div class="bdesc">CoreAudio / ScreenCaptureKit low-latency sender bringing the same floating mascot experience to Mac.</div>
-          <span class="bbadge muted">Planned · Roadmap</span>
+          <span class="pill-tag muted">Coming Soon</span>
+          <h3 class="btitle">macOS</h3>
+          <p class="bdesc">Next on our roadmap—bringing the same smooth, wire-free listening experience to Mac desks.</p>
+          <span style="font-size:12px;color:var(--muted);">Planned</span>
         </article>
       </div>
     </section>
 
-    <!-- USE CASES (Preserving animated SVGs) -->
-    <section id="use-cases" class="section">
-      <div class="sec-head">
-        <div class="sec-eye">Real-World Audio</div>
-        <h2>Problems Driftless Solves</h2>
-        <p class="sec-sub">Keep studio stereo sound, kill lip-sync lag, and rescue broken audio jacks or Bluetooth stacks.</p>
-      </div>
-      <div class="bento-3">
-        <article class="bcard">
-          <img class="uc-img" src="assets/usecase-a2dp-mic.svg" alt="Bidirectional A2DP stereo and wireless phone microphone diagram" loading="lazy" />
-          <div class="btitle">A2DP Stereo + Phone Mic</div>
-          <div class="bdesc">Use your phone mic on Discord, Meet, Zoom &amp; OBS without dropping Bluetooth earbuds into muffled mono HFP.</div>
-        </article>
-        <article class="bcard">
-          <img class="uc-img" src="assets/usecase-drop-over-delay.svg" alt="Drop-Over-Delay and Tailscale MTU-safe UDP diagram" loading="lazy" />
-          <div class="btitle">Tailscale &amp; Sub-25 ms Sync</div>
-          <div class="bdesc">UDP datagrams stay &le; 1,230 B for WireGuard MTU safety. Stale packets drop immediately instead of building lag.</div>
-        </article>
-        <article class="bcard">
-          <img class="uc-img" src="assets/usecase-rescue-dac.svg" alt="Hardware rescue and spare Android wireless DAC diagram" loading="lazy" />
-          <div class="btitle">Wireless DAC &amp; Hardware Rescue</div>
-          <div class="bdesc">Revive a PC with a broken 3.5 mm jack or turn any spare Android 8.0+ phone into a low-latency wireless DAC.</div>
-        </article>
-      </div>
-    </section>
-
-    <!-- QUICK START -->
+    <!-- RESTORED 3-STEP QUICK START (clean dark code rows, NO ugly white scrollbar!) -->
     <section id="install" class="section">
-      <div class="bento-2">
-        <div class="bcard">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eye">Quick Start</div>
+          <h2>Up and listening in 60 seconds</h2>
+          <p class="sec-sub">Pick your computer below—zero complicated audio routing required.</p>
+        </div>
+        <a id="cta-release-page" class="nav-ghost" href="https://github.com/avik-goon/driftless/releases/tag/v1.4.0" target="_blank" rel="noopener">All <span data-version-label>v1.4.0</span> Downloads &rarr;</a>
+      </div>
+
+      <div class="qs-grid">
+        <div class="steps-col">
+          <div class="step-card hi">
+            <div class="step-num">01</div>
             <div>
-              <div class="btitle" style="font-size:20px;">Up &amp; Streaming in 60s</div>
-              <div class="bdesc" id="install-meta">Windows 10/11 (x64) · WASAPI Loopback &amp; WebView2 Floating App</div>
+              <div style="font-weight:700;font-size:15px;">Install Driftless on your PC</div>
+              <p class="bdesc" style="margin-top:4px;">Run the Windows installer or Linux <code>.deb</code> package. Everything you need is bundled inside.</p>
             </div>
-            <button type="button" class="copy-btn" id="copyCmdBtn">Copy All</button>
           </div>
-          <div class="tabs" role="tablist" aria-label="Install method">
-            <button type="button" class="tab active" data-os="win">Windows</button>
-            <button type="button" class="tab" data-os="deb">Ubuntu / Debian</button>
-            <button type="button" class="tab" data-os="cli">Tailscale CLI</button>
-            <button type="button" class="tab" data-os="adb">Android ADB</button>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <div>
+              <div style="font-weight:700;font-size:15px;">Tap your PC or scan the QR code</div>
+              <p class="bdesc" style="margin-top:4px;">Open the Android app on the same Wi-Fi and tap your computer—or scan the QR code to pair instantly.</p>
+            </div>
           </div>
-          <div class="cmd-box mono" id="cmdBox"></div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <div>
+              <div style="font-weight:700;font-size:15px;">Press play &amp; relax</div>
+              <p class="bdesc" style="margin-top:4px;">Your PC speakers mute automatically while crisp audio plays through your phone's earbuds or speakers.</p>
+            </div>
+          </div>
         </div>
 
         <div class="bcard">
-          <div class="btitle" style="font-size:20px;">Release Assets (<span data-version-label>v1.4.0</span>)</div>
-          <div class="bdesc">
-            • <strong>No audio drift:</strong> Late frames drop instantly with Opus PLC.<br/>
-            • <strong>Tailscale ready:</strong> &le; 1,230 B packets prevent IP fragmentation.<br/>
-            • <strong>Offline QR pairing:</strong> Zero accounts, zero cloud, zero Play Services.<br/>
-            • <strong>MIT Open Source:</strong> Full protocol spec in <code class="mono">PROTOCOL.md</code>.
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div class="cmd-tabs" role="tablist" aria-label="Install method">
+              <button type="button" class="ctab active" data-os="win">Windows</button>
+              <button type="button" class="ctab" data-os="deb">Ubuntu / Debian</button>
+              <button type="button" class="ctab" data-os="adb">Android</button>
+              <button type="button" class="ctab" data-os="remote">Remote</button>
+            </div>
+            <button type="button" class="btn-copy" id="copyAllBtn">Copy All</button>
           </div>
-          <a id="cta-release-page" class="cta-glass" style="align-self:flex-start;" href="https://github.com/avik-goon/driftless/releases/tag/v1.4.0" target="_blank" rel="noopener">View All <span data-version-label>v1.4.0</span> Assets &rarr;</a>
+          <div class="cmd-list" id="cmdList"></div>
+          <div style="margin-top:auto;font-size:12px;color:var(--muted);" id="cmdMeta">Windows 10/11 (64-bit) · No account required</div>
         </div>
       </div>
     </section>
@@ -575,26 +717,29 @@
     <!-- COMPARISON -->
     <section id="compare" class="section">
       <div class="sec-head">
-        <div class="sec-eye">Why Switch</div>
-        <h2>Driftless vs Alternatives</h2>
+        <div>
+          <div class="sec-eye">Why Switch</div>
+          <h2>Driftless vs alternatives</h2>
+        </div>
+        <span style="font-size:12.5px;color:var(--muted);">Free, open source &amp; zero tracking</span>
       </div>
       <div class="bcard table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Capability</th>
-              <th class="col-win">Driftless (MIT)</th>
+              <th>What matters</th>
+              <th class="col-d">Driftless (Free)</th>
               <th>AudioRelay</th>
               <th>Direct Bluetooth</th>
-              <th>Raw TCP Streamers</th>
+              <th>Basic Streamers</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>Open Source &amp; Zero Telemetry</td><td class="col-win">Yes (MIT)</td><td>Closed-source</td><td>OS stack</td><td>Yes</td></tr>
-            <tr><td>PC Platforms</td><td class="col-win">Windows + Linux (macOS planned)</td><td>Win / Linux / macOS</td><td>OS-dependent</td><td>Usually Linux</td></tr>
-            <tr><td>Drop-Over-Delay (&le; 25 ms cap)</td><td class="col-win">Yes (Opus PLC + ring cap)</td><td>Adaptive</td><td>Codec/range bound</td><td>Accumulates lag</td></tr>
-            <tr><td>Tailscale MTU-Safe (&le; 1,230 B)</td><td class="col-win">Yes (zero fragmentation)</td><td>Manual IP</td><td>N/A</td><td>Unbounded TCP</td></tr>
-            <tr><td>Phone Mic keeping A2DP Stereo</td><td class="col-win">Yes (VB-Cable / PipeWire)</td><td>Pro / paid tier</td><td>Drops to mono HFP</td><td>No</td></tr>
+            <tr><td>Open Source &amp; Private</td><td class="col-d ok">Yes (MIT)</td><td>Closed-source</td><td>Built into OS</td><td>Varies</td></tr>
+            <tr><td>Platforms</td><td class="col-d">Windows + Linux (macOS soon)</td><td>Win / Linux / macOS</td><td>Short radio range</td><td>Usually Linux only</td></tr>
+            <tr><td>Phone Mic + Stereo Earbuds</td><td class="col-d ok">Free &amp; included</td><td>Paid / Pro tier</td><td class="bad">Drops to muffled mono</td><td>No</td></tr>
+            <tr><td>Stays in Sync on Shaky Wi-Fi</td><td class="col-d ok">Yes (auto-catches up)</td><td>Adaptive</td><td>Depends on distance</td><td class="bad">Builds up lag</td></tr>
+            <tr><td>Works Away from Home</td><td class="col-d ok">Yes (with Tailscale)</td><td>Manual IP</td><td class="bad">Same room only</td><td>Manual setup</td></tr>
           </tbody>
         </table>
       </div>
@@ -603,146 +748,146 @@
     <!-- FAQ -->
     <section id="faq" class="section">
       <div class="sec-head">
-        <div class="sec-eye">FAQ</div>
-        <h2>Common Questions</h2>
+        <div>
+          <div class="sec-eye">Questions</div>
+          <h2>Quick answers</h2>
+        </div>
       </div>
       <div class="faq-list">
         <details class="faq" open>
-          <summary>Which firewall ports do I need to open on Windows or Linux?</summary>
-          <p>Allow inbound UDP <strong>48500</strong> (audio + telemetry) and optionally UDP <strong>48501</strong> (LAN discovery). Windows: run <code>netsh advfirewall firewall add rule name="Driftless Audio UDP" dir=in action=allow protocol=UDP localport=48500,48501</code> (or check the option in the installer). Ubuntu/Debian: <code>sudo ufw allow 48500/udp &amp;&amp; sudo ufw allow 48501/udp</code>.</p>
+          <summary>What if my phone can't find my computer?</summary>
+          <p>Check that both devices are on the same Wi-Fi network, and allow Driftless through your firewall (UDP ports <code>48500</code> and <code>48501</code>). The Windows installer includes an optional checkbox that adds this rule automatically—or you can scan the QR code inside the app.</p>
         </details>
         <details class="faq">
-          <summary>How does Phone Mic &rarr; Windows work?</summary>
-          <p>Install the free <strong>VB-Audio Virtual Cable</strong> driver (<code>CABLE Input</code> / <code>CABLE Output</code>). Driftless auto-detects it, decodes your phone's mono Opus uplink with a 30 ms hard-capped ring buffer, and lets you select <code>CABLE Output</code> in Discord, Zoom, Meet, or OBS while Bluetooth headphones remain in A2DP stereo.</p>
+          <summary>How do I use my phone as a microphone on Windows?</summary>
+          <p>Install the free <strong>VB-Audio Virtual Cable</strong> driver. Driftless detects it automatically—just pick <code>CABLE Output</code> as your mic in Discord, Zoom, Meet, or OBS while your earbuds stay in clear stereo.</p>
         </details>
         <details class="faq">
-          <summary>When is macOS support coming?</summary>
-          <p>Windows 10/11, Ubuntu/Debian Linux, and Android 8.0+ are supported today in <code>v1.4.0</code>. macOS CoreAudio sender support is next on the roadmap.</p>
+          <summary>Do I need to install anything on Android besides the app?</summary>
+          <p>Nope! Just install the Android APK (Android 8.0 or newer). It works without accounts, ads, or Google Play Services.</p>
         </details>
         <details class="faq">
-          <summary>Why does audio briefly drop instead of lagging behind on bad Wi-Fi?</summary>
-          <p>That is intentional (<strong>Drop-Over-Delay</strong>). Whenever jitter pushes the Android ring buffer past <code>target_buffer_ms + 10 ms</code>, Driftless discards aged frames and applies Opus PLC so audio stays synchronized with live video and games.</p>
+          <summary>When will macOS be supported?</summary>
+          <p>Windows 10/11, Ubuntu/Debian Linux, and Android 8.0+ work today. macOS is next on our roadmap.</p>
         </details>
       </div>
     </section>
   </main>
 
   <footer>
-    Driftless · MIT License · Copyright &copy; 2026 <a href="https://github.com/avik-goon" target="_blank" rel="noopener">Avik Goon</a> · Windows, Linux &amp; Android (macOS next)
+    Driftless · Free &amp; Open Source (MIT) · Built by <a href="https://github.com/avik-goon" target="_blank" rel="noopener">Avik Goon</a> · Windows, Linux &amp; Android (macOS coming soon)
   </footer>
 
   <script>
-    const MOODS = {
-      vibing:     { a: "#34D399", g: "rgba(52,211,153,0.34)", g2: "rgba(196,188,255,0.28)", rtt: "11.2 ms", br: "192 kbps" },
-      waiting:    { a: "#38BDF8", g: "rgba(56,189,248,0.32)", g2: "rgba(139,123,255,0.22)", rtt: "—",       br: "192 kbps" },
-      congestion: { a: "#FBBF24", g: "rgba(251,191,36,0.34)", g2: "rgba(196,188,255,0.22)", rtt: "28.4 ms", br: "112k + FEC" },
-      poor:       { a: "#FB7185", g: "rgba(251,113,133,0.38)", g2: "rgba(251,191,36,0.18)", rtt: "56.0 ms", br: "64k + FEC" },
-    };
-    let curMood = "vibing";
-    function setMood(m) {
-      curMood = m;
-      const c = MOODS[m];
-      document.documentElement.style.setProperty("--accent", c.a);
-      document.documentElement.style.setProperty("--glow", c.g);
-      document.documentElement.style.setProperty("--glow-2", c.g2);
-      document.getElementById("mStage").setAttribute("data-mood", m);
-      document.getElementById("ledL").setAttribute("fill", c.a);
-      document.getElementById("ledR").setAttribute("fill", c.a);
-      document.getElementById("cRtt").textContent = c.rtt;
-      document.getElementById("cBr").textContent = c.br;
-      document.querySelectorAll(".mpill").forEach(b => b.classList.toggle("active", b.dataset.mood === m));
+    // Subtle ambient music notes & clickable mascot boop
+    function spawnNote() {
+      const layer = document.getElementById("fxLayer");
+      if (!layer) return;
+      const el = document.createElement("span");
+      el.className = "fx-note";
+      el.textContent = Math.random() < 0.5 ? "♪" : "♫";
+      el.style.color = Math.random() < 0.5 ? "#34D399" : "#C4BCFF";
+      el.style.left = (Math.random() < 0.5 ? 24 + Math.random() * 12 : 64 + Math.random() * 12) + "%";
+      el.style.top = (36 + Math.random() * 18) + "%";
+      el.style.setProperty("--dx1", (Math.random() * 18 - 9) + "px");
+      el.style.setProperty("--dx2", (Math.random() * 52 - 26) + "px");
+      layer.appendChild(el);
+      setTimeout(() => el.remove(), 2450);
     }
-    document.querySelectorAll(".mpill").forEach(b => b.addEventListener("click", () => setMood(b.dataset.mood)));
+    setInterval(spawnNote, 1300);
+
     document.getElementById("mBox").addEventListener("click", () => {
-      const b = document.getElementById("mBox");
-      b.classList.remove("boop"); void b.offsetWidth; b.classList.add("boop");
-    });
-    document.addEventListener("mousemove", e => {
-      if (curMood !== "waiting" && curMood !== "congestion") return;
-      const r = document.getElementById("mBox").getBoundingClientRect();
-      const dx = Math.max(-4, Math.min(4, (e.clientX - (r.left + r.width / 2)) / 80));
-      const dy = Math.max(-3, Math.min(3, (e.clientY - (r.top + r.height / 2)) / 80));
-      document.getElementById("pL").setAttribute("transform", `translate(${dx},${dy})`);
-      document.getElementById("pR").setAttribute("transform", `translate(${dx},${dy})`);
+      const box = document.getElementById("mBox");
+      box.classList.remove("boop"); void box.offsetWidth; box.classList.add("boop");
+      for (let i = 0; i < 3; i++) setTimeout(spawnNote, i * 110);
     });
 
-    // OS-aware primary CTA highlighting
-    const isLinuxVisitor = /Linux/i.test(navigator.userAgent) && !/Android/i.test(navigator.userAgent);
+    // OS-aware primary CTA
+    const isLinux = /Linux/i.test(navigator.userAgent) && !/Android/i.test(navigator.userAgent);
     let currentVersion = "1.4.0";
-    let activeTab = isLinuxVisitor ? "deb" : "win";
-    if (isLinuxVisitor) {
-      const winBtn = document.getElementById("cta-win");
-      const debBtn = document.getElementById("cta-deb");
-      winBtn.className = "cta-glass";
-      debBtn.className = "cta-primary";
+    let activeTab = isLinux ? "deb" : "win";
+    if (isLinux) {
+      document.getElementById("cta-win").className = "cta-glass";
+      document.getElementById("cta-deb").className = "cta-primary";
     }
 
-    function getCmds(v) {
+    function getCmdData(v) {
       return {
         win: {
-          meta: "Windows 10/11 (x64) · WASAPI Loopback & WebView2 Floating App",
-          text: `# Run Driftless-Setup-${v}-x64.exe (or portable zip)\nnetsh advfirewall firewall add rule name="Driftless Audio UDP" dir=in action=allow protocol=UDP localport=48500,48501`
+          meta: "Windows 10/11 (64-bit) · No account required",
+          lines: [
+            "Download & run Driftless-Setup-" + v + "-x64.exe",
+            'Optional firewall rule (Admin): netsh advfirewall firewall add rule name="Driftless Audio UDP" dir=in action=allow protocol=UDP localport=48500,48501'
+          ],
+          copy: [
+            "https://github.com/avik-goon/driftless/releases/download/v" + v + "/Driftless-Setup-" + v + "-x64.exe",
+            'netsh advfirewall firewall add rule name="Driftless Audio UDP" dir=in action=allow protocol=UDP localport=48500,48501'
+          ]
         },
         deb: {
-          meta: "Ubuntu 22.04+ · Debian 12+ · PipeWire & PulseAudio",
-          text: `wget https://github.com/avik-goon/driftless/releases/download/v${v}/driftless-pc_${v}_amd64.deb\nsudo apt update && sudo apt install -y ./driftless-pc_${v}_amd64.deb\ndriftless-tray`
-        },
-        cli: {
-          meta: "Remote streaming over Tailscale 100.x · Zero IP fragmentation",
-          text: `driftless-pc --target 100.x.y.z --mic-gain 120\ndriftless-pc --no-virtual-sink --bitrate 192000`
+          meta: "Ubuntu 22.04+ · Debian 12+ · Works with PipeWire & PulseAudio",
+          lines: [
+            "wget https://github.com/avik-goon/driftless/releases/download/v" + v + "/driftless-pc_" + v + "_amd64.deb",
+            "sudo apt update && sudo apt install -y ./driftless-pc_" + v + "_amd64.deb",
+            "driftless-tray"
+          ]
         },
         adb: {
-          meta: "Android 8.0+ (API 26–35) · Zero Google Play Services required",
-          text: `wget https://github.com/avik-goon/driftless/releases/download/v${v}/driftless-android-${v}.apk\nadb install -r driftless-android-${v}.apk`
+          meta: "Android 8.0+ · Signed app (no Play Services required)",
+          lines: [
+            "Download driftless-android-1.3.0.apk on your phone and tap to install",
+            "adb install -r driftless-android-1.3.0.apk"
+          ],
+          copy: [
+            "https://github.com/avik-goon/driftless/releases/download/v" + v + "/driftless-android-1.3.0.apk",
+            "adb install -r driftless-android-1.3.0.apk"
+          ]
+        },
+        remote: {
+          meta: "Listen away from home using your private Tailscale address",
+          lines: [
+            "Install Tailscale on both your PC and Android phone",
+            "driftless-pc --target 100.x.y.z"
+          ]
         }
       };
     }
 
-    function showTab(k) {
-      activeTab = k;
-      const cfg = getCmds(currentVersion)[k];
-      document.getElementById("install-meta").textContent = cfg.meta;
-      document.getElementById("cmdBox").textContent = cfg.text;
-      document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.os === k));
+    function renderTab(key) {
+      activeTab = key;
+      const d = getCmdData(currentVersion)[key];
+      document.getElementById("cmdMeta").textContent = d.meta;
+      const copyArr = d.copy || d.lines;
+      document.getElementById("cmdList").innerHTML = d.lines.map((line, i) => `
+        <div class="cmd-line">
+          <code class="cmd-code">${line.replace(/</g, "&lt;")}</code>
+          <button type="button" class="btn-copy" data-idx="${i}">Copy</button>
+        </div>
+      `).join("");
+      document.querySelectorAll("#cmdList .btn-copy").forEach(btn => {
+        btn.addEventListener("click", () => {
+          navigator.clipboard?.writeText(copyArr[Number(btn.dataset.idx)]).then(() => {
+            btn.textContent = "Copied!";
+            setTimeout(() => btn.textContent = "Copy", 1300);
+          });
+        });
+      });
+      document.querySelectorAll(".ctab").forEach(t => t.classList.toggle("active", t.dataset.os === key));
     }
-    document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => showTab(t.dataset.os)));
-    document.getElementById("copyCmdBtn").addEventListener("click", (e) => {
+
+    document.querySelectorAll(".ctab").forEach(t => t.addEventListener("click", () => renderTab(t.dataset.os)));
+    document.getElementById("copyAllBtn").addEventListener("click", e => {
+      const d = getCmdData(currentVersion)[activeTab];
+      const text = (d.copy || d.lines).join("\n");
       const btn = e.currentTarget;
-      navigator.clipboard?.writeText(getCmds(currentVersion)[activeTab].text).then(() => {
+      navigator.clipboard?.writeText(text).then(() => {
         btn.textContent = "Copied!";
-        setTimeout(() => { btn.textContent = "Copy All"; }, 1400);
+        setTimeout(() => btn.textContent = "Copy All", 1300);
       });
     });
-    showTab(activeTab);
+    renderTab(activeTab);
 
-    // Live packet ribbon animation
-    const pkts = []; let acc = 0;
-    function loop() {
-      const c = document.getElementById("ribbon");
-      if (c) {
-        const ctx = c.getContext("2d"), w = c.width, h = c.height;
-        ctx.clearRect(0, 0, w, h);
-        acc++;
-        if (acc >= (curMood === "waiting" ? 26 : 11)) {
-          acc = 0;
-          const drop = curMood === "poor" && Math.random() < 0.35;
-          pkts.push({ x: -6, y: h / 2, vy: 0, d: drop ? w * (0.35 + Math.random() * 0.3) : 9999 });
-        }
-        for (let i = pkts.length - 1; i >= 0; i--) {
-          const p = pkts[i]; p.x += 2.6;
-          if (p.x >= p.d) { p.vy += 0.25; p.y += p.vy; }
-          ctx.fillStyle = MOODS[curMood].a;
-          ctx.globalAlpha = Math.max(0, 1 - (p.y - h / 2) / 12);
-          ctx.beginPath(); ctx.roundRect(p.x, p.y - 2, 10, 4, 2); ctx.fill();
-          ctx.globalAlpha = 1;
-          if (p.x > w + 12 || p.y > h + 12) pkts.splice(i, 1);
-        }
-      }
-      requestAnimationFrame(loop);
-    }
-    requestAnimationFrame(loop);
-
-    // Non-blocking sync with latest GitHub Release
+    // Non-blocking sync with latest GitHub Release (only updates links that actually exist!)
     fetch("https://api.github.com/repos/avik-goon/driftless/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
       .then(r => r.ok ? r.json() : null)
       .then(data => {
@@ -751,14 +896,15 @@
         if (!/^\d+\.\d+\.\d+$/.test(ver)) return;
         currentVersion = ver;
         document.querySelectorAll("[data-version-label]").forEach(el => { el.textContent = "v" + ver; });
-        const winAsset = (data.assets || []).find(a => a.name.endsWith(".exe"));
-        const debAsset = (data.assets || []).find(a => a.name.endsWith(".deb"));
-        const apkAsset = (data.assets || []).find(a => a.name.endsWith(".apk"));
-        if (winAsset) document.getElementById("cta-win").href = winAsset.browser_download_url;
-        if (debAsset) document.getElementById("cta-deb").href = debAsset.browser_download_url;
-        if (apkAsset) document.getElementById("cta-apk").href = apkAsset.browser_download_url;
+        const assets = data.assets || [];
+        const winA = assets.find(a => a.name.endsWith(".exe"));
+        const debA = assets.find(a => a.name.endsWith(".deb"));
+        const apkA = assets.find(a => a.name.endsWith(".apk"));
+        if (winA) { document.getElementById("cta-win").href = winA.browser_download_url; document.getElementById("card-win").href = winA.browser_download_url; }
+        if (debA) { document.getElementById("cta-deb").href = debA.browser_download_url; document.getElementById("card-deb").href = debA.browser_download_url; }
+        if (apkA) { document.getElementById("cta-apk").href = apkA.browser_download_url; document.getElementById("card-apk").href = apkA.browser_download_url; }
         if (data.html_url) document.getElementById("cta-release-page").href = data.html_url;
-        showTab(activeTab);
+        renderTab(activeTab);
       })
       .catch(() => {});
   </script>

@@ -27,7 +27,7 @@ Grab the prebuilt installers directly from [**GitHub Releases (`v1.4.0`)**](http
 | **Windows 10/11 (64-bit `x64`)** | Installer + Floating WebView2 App (`.exe`) | [**Download `Driftless-Setup-1.4.0-x64.exe`**](https://github.com/avik-goon/driftless/releases/download/v1.4.0/Driftless-Setup-1.4.0-x64.exe) |
 | **Windows 10/11 (64-bit `x64`)** | Portable Bundle (`.zip`) | [**Download `driftless-win-x64.zip`**](https://github.com/avik-goon/driftless/releases/download/v1.4.0/driftless-win-x64.zip) |
 | **Ubuntu / Debian (64-bit `amd64`)** | PC Daemon + GTK3 Tray (`.deb`) | [**Download `driftless-pc_1.4.0_amd64.deb`**](https://github.com/avik-goon/driftless/releases/download/v1.4.0/driftless-pc_1.4.0_amd64.deb) |
-| **Android 8.0+ (API 26–35)** | Signed Release App (`.apk`) | [**Download `driftless-android-1.4.0.apk`**](https://github.com/avik-goon/driftless/releases/download/v1.4.0/driftless-android-1.4.0.apk) |
+| **Android 8.0+ (API 26–35)** | Signed Release App (`.apk`, `v1.3.0` compatible) | [**Download `driftless-android-1.3.0.apk`**](https://github.com/avik-goon/driftless/releases/download/v1.4.0/driftless-android-1.3.0.apk) |
 | **macOS** | CoreAudio Sender | *Planned (Roadmap)* |
 
 > **Tip:** Browse all versions and checksums/notes on the [Releases page](https://github.com/avik-goon/driftless/releases).
@@ -255,10 +255,10 @@ cmake --build build -j"$(nproc)"
 
 #### Option A: Install Prebuilt APK (Recommended)
 
-Download [**`driftless-android-1.4.0.apk`**](https://github.com/avik-goon/driftless/releases/download/v1.4.0/driftless-android-1.4.0.apk) directly on your Android 8.0+ phone and open it to install, or install via ADB:
+Download [**`driftless-android-1.3.0.apk`**](https://github.com/avik-goon/driftless/releases/download/v1.4.0/driftless-android-1.3.0.apk) directly on your Android 8.0+ phone and open it to install, or install via ADB:
 
 ```bash
-adb install -r driftless-android-1.4.0.apk
+adb install -r driftless-android-1.3.0.apk
 ```
 
 #### Option B: Build from Source
